@@ -34,7 +34,7 @@ Serve the repository through any static web server, then open `template/index.ht
 
 - Manrope across display typography, body copy, and controls
 - Near-black and warm-white surfaces
-- Strongfy acid lime (`#baff00`) as the single brand accent
+- Contextual monochrome accents: white on dark surfaces and near-black on light surfaces
 
 ## Project Resources
 
