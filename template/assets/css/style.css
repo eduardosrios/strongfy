@@ -6248,3 +6248,36 @@ html body .scroll-progress span{
   background:#fff;
   mix-blend-mode:difference;
 }
+
+/* Section 38: frameless mosaic within the native Bootstrap container width. */
+html body main.page-shell .rf-38 > .rf-shell.container{
+  width:100%;
+  max-width:100%!important;
+  margin-right:auto;
+  margin-left:auto;
+  padding-right:calc(var(--bs-gutter-x) * .5)!important;
+  padding-left:calc(var(--bs-gutter-x) * .5)!important;
+}
+html body main.page-shell .rf-38 .rf-mosaic{
+  padding:0;
+  border:0;
+  border-radius:0;
+  outline:0;
+  box-shadow:none;
+  background:transparent;
+}
+@media(min-width:576px){
+  html body main.page-shell .rf-38 > .rf-shell.container{max-width:540px!important}
+}
+@media(min-width:768px){
+  html body main.page-shell .rf-38 > .rf-shell.container{max-width:720px!important}
+}
+@media(min-width:992px){
+  html body main.page-shell .rf-38 > .rf-shell.container{max-width:960px!important}
+}
+@media(min-width:1200px){
+  html body main.page-shell .rf-38 > .rf-shell.container{max-width:1140px!important}
+}
+@media(min-width:1400px){
+  html body main.page-shell .rf-38 > .rf-shell.container{max-width:1320px!important}
+}
