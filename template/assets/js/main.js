@@ -953,6 +953,65 @@
     });
 
   }
+  function setupInfiniteTrainingMarquees() {
+    document.querySelectorAll(".nf-83 .nf-marquee").forEach(function (marquee) {
+      const track = marquee.firstElementChild;
+      if (!track || track.dataset.loopReady === "true") return;
+
+      track.classList.add("nf-marquee__track");
+      const group = document.createElement("div");
+      group.className = "nf-marquee__group";
+      group.setAttribute("aria-hidden", "true");
+      while (track.firstChild) group.append(track.firstChild);
+
+      const separator = group.querySelector("i");
+      if (separator && !group.lastElementChild?.matches("i")) group.append(separator.cloneNode(true));
+      const seed = [...group.children].map(function (item) { return item.cloneNode(true); });
+      track.append(group);
+
+      let measuredWidth = 0;
+      let resizeTimer;
+      function rebuild() {
+        const availableWidth = Math.ceil(marquee.getBoundingClientRect().width);
+        if (track.dataset.loopReady === "true" && Math.abs(availableWidth - measuredWidth) < 2) return;
+
+        marquee.classList.remove("is-loop-ready");
+        group.replaceChildren(...seed.map(function (item) { return item.cloneNode(true); }));
+        track.replaceChildren(group);
+
+        let fillPass = 0;
+        while (group.getBoundingClientRect().width < availableWidth + 80 && fillPass < 24) {
+          group.append(...seed.map(function (item) { return item.cloneNode(true); }));
+          fillPass += 1;
+        }
+
+        const duplicate = group.cloneNode(true);
+        duplicate.setAttribute("aria-hidden", "true");
+        track.append(duplicate);
+
+        const distance = group.getBoundingClientRect().width;
+        const speed = parseFloat(getComputedStyle(marquee).getPropertyValue("--marquee-speed")) || 75;
+        track.style.setProperty("--marquee-duration", Math.max(12, distance / speed).toFixed(2) + "s");
+        track.dataset.loopReady = "true";
+        measuredWidth = availableWidth;
+        void track.offsetWidth;
+        marquee.classList.add("is-loop-ready");
+      }
+
+      function scheduleRebuild() {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(rebuild, 120);
+      }
+
+      const start = function () {
+        rebuild();
+        if ("ResizeObserver" in window) new ResizeObserver(scheduleRebuild).observe(marquee);
+        else window.addEventListener("resize", scheduleRebuild);
+      };
+      if (document.fonts?.ready) document.fonts.ready.then(start, start);
+      else start();
+    });
+  }
   function setupInfiniteGalleryMarquee() {
     const track = document.querySelector(".gallery-marquee__track");
     if (!track || track.dataset.loopReady === "true") return;
@@ -969,6 +1028,7 @@
   }
   bindNewSectionInteractions();
 
+  setupInfiniteTrainingMarquees();
   setupInfiniteGalleryMarquee();
   addReferenceLinks();
   buildStickyTopbar();
