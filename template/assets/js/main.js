@@ -425,6 +425,15 @@
       button.addEventListener("click", function () { setMultiCopyState(!multiCopyEnabled); });
       return button;
     }
+    function equivalenceBadge(group) {
+      const badge = document.createElement("span");
+      badge.className = "reference-link reference-link--equivalence";
+      badge.title = "Similarity group " + group;
+      badge.setAttribute("aria-label", badge.title);
+      badge.setAttribute("style", inlineStyle + "top:190px;right:10px;background:#ffd400;color:#050806;opacity:.95;pointer-events:none;");
+      badge.textContent = group;
+      return badge;
+    }
     const hero = document.querySelector(".hero");
     if (hero && !hero.querySelector(".reference-link")) hero.append(link("C", base + "hero/cutted-section/hero-cropped.webp", 80, "Open cropped hero reference"), link("O", base + "hero/original/hero-original.jpg", 10, "Open original hero reference"));
     document.querySelectorAll(".body-section").forEach(function (section) {
@@ -442,6 +451,7 @@
           sectionLink(section, sectionNumber),
           multiCopyButton()
         );
+        if (section.dataset.equivalence) section.append(equivalenceBadge(section.dataset.equivalence));
         return;
       }
       const sourceNumber = n > 36 ? n - 36 : n;
@@ -449,6 +459,7 @@
       const file = "section-" + String(sourceNumber).padStart(2,"0");
       const croppedFile = n === 72 ? "fYp7zuaT7PTQ.jpg" : file + "-cropped.webp";
       section.append(link("C", folder + "cutted-section/" + croppedFile, 80, "Open cropped reference for section " + n), link("O", folder + "original/" + file + "-original." + originalExtensions[sourceNumber], 10, "Open original reference for section " + n), sectionLink(section, sectionNumber), multiCopyButton());
+      if (section.dataset.equivalence) section.append(equivalenceBadge(section.dataset.equivalence));
     });
     const footer = document.querySelector(".site-footer");
     if (footer && !footer.querySelector(".reference-link")) footer.append(link("C", base + "footer/cutted-section/footer-cropped.webp", 80, "Open cropped footer reference"), link("O", base + "footer/original/footer-original.png", 10, "Open original footer reference"));
