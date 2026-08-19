@@ -871,7 +871,12 @@
       }
 
       triggers.forEach(function (trigger, index) {
-        trigger.addEventListener("click", function () { activatePanel(index, false); });
+        panels[index].addEventListener("mouseenter", function () {
+          if (!panels[index].classList.contains("is-active")) activatePanel(index, false);
+        });
+        trigger.addEventListener("focus", function () {
+          if (!panels[index].classList.contains("is-active")) activatePanel(index, false);
+        });
         trigger.addEventListener("keydown", function (event) {
           let nextIndex = index;
 
