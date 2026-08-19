@@ -791,12 +791,38 @@
 
     document.querySelectorAll("[data-commerce-rail]").forEach(function (rail) {
       const track = rail.querySelector("[data-rail-track]");
-      rail.querySelectorAll("[data-rail-direction]").forEach(function (button) {
+      const controls = Array.from(rail.querySelectorAll("[data-rail-direction]"));
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let isMoving = false;
+
+      controls.forEach(function (button) {
         button.addEventListener("click", function () {
-          if (!track || track.children.length < 2) return;
-          if (button.dataset.railDirection === "next") track.append(track.firstElementChild);
+          if (!track || track.children.length < 2 || isMoving) return;
+          const items = Array.from(track.children);
+          const before = new Map(items.map(function (item) { return [item, item.getBoundingClientRect()]; }));
+          const direction = button.dataset.railDirection;
+
+          if (direction === "next") track.append(track.firstElementChild);
           else track.prepend(track.lastElementChild);
-          announce("Collection rail moved " + button.dataset.railDirection + ".");
+
+          if (!reduceMotion.matches && typeof items[0].animate === "function") {
+            isMoving = true;
+            controls.forEach(function (control) { control.disabled = true; });
+            items.forEach(function (item) {
+              const previous = before.get(item);
+              const current = item.getBoundingClientRect();
+              item.animate([
+                { transform: "translateX(" + (previous.left - current.left) + "px)", opacity: 0.72 },
+                { transform: "translateX(0)", opacity: 1 }
+              ], { duration: 560, easing: "cubic-bezier(.22,1,.36,1)" });
+            });
+            window.setTimeout(function () {
+              isMoving = false;
+              controls.forEach(function (control) { control.disabled = false; });
+            }, 580);
+          }
+
+          announce("Collection rail moved " + direction + ".");
         });
       });
     });
