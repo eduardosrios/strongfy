@@ -6309,7 +6309,7 @@ html body main.page-shell .rf-59{background:#000!important}
 html body main.page-shell .rf-59 .rf-method>img{object-fit:contain!important;object-position:center bottom!important;filter:grayscale(1) contrast(1.04)!important;transform:none!important}
 /* Section 82 full-width performance accordion. */
 html body main.page-shell .nf-82{width:100%;padding:0;overflow:hidden;background:#050806}
-html body main.page-shell .nf-performance-accordion{--nf-82-gap:clamp(28px,3.75vw,72px);--nf-82-title-size:clamp(52px, 6vw, 88px);--nf-82-rail-inset:clamp(18px,2.3vw,44px);--nf-82-rail-width:calc(var(--nf-82-title-size) + (var(--nf-82-rail-inset) * 2));display:flex;align-items:stretch;width:100%;overflow:hidden;background:#050806}
+html body main.page-shell .nf-performance-accordion{--nf-82-gap:clamp(28px,3.75vw,72px);--nf-82-title-size:clamp(52px, 6vw, 88px);--nf-82-rail-inset:clamp(18px,2.3vw,44px);--nf-82-rail-width:calc(var(--nf-82-title-size) + (var(--nf-82-rail-inset) * 2) + 16px);display:flex;align-items:stretch;width:100%;overflow:hidden;background:#050806}
 html body main.page-shell .nf-performance-panel{position:relative;min-width:0;flex:0 0 calc(var(--nf-82-rail-width) + var(--nf-82-gap) + var(--nf-82-gap));overflow:hidden;border-right:1px solid rgba(255,255,255,.2);isolation:isolate;transition:flex-grow .72s cubic-bezier(.22,1,.36,1)}
 html body main.page-shell .nf-performance-panel:last-child{border-right:0}
 html body main.page-shell .nf-performance-panel.is-active{flex-grow:1}
