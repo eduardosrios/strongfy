@@ -849,10 +849,45 @@
     });
 
 
-    document.querySelectorAll("[data-before-after]").forEach(function (comparison) {
-      const range = comparison.querySelector("[data-compare-range]");
-      if (!range) return;
-      range.addEventListener("input", function () { comparison.style.setProperty("--compare-position", range.value + "%"); });
+    document.querySelectorAll("[data-performance-accordion]").forEach(function (accordion) {
+      const panels = Array.from(accordion.querySelectorAll("[data-performance-panel]"));
+      const triggers = panels.map(function (panel) { return panel.querySelector("[data-performance-trigger]"); });
+
+      function activatePanel(nextIndex, moveFocus) {
+        panels.forEach(function (panel, index) {
+          const active = index === nextIndex;
+          const trigger = triggers[index];
+          const content = panel.querySelector("[data-performance-content]");
+
+          panel.classList.toggle("is-active", active);
+          trigger.setAttribute("aria-selected", String(active));
+          trigger.setAttribute("aria-expanded", String(active));
+          trigger.tabIndex = active ? 0 : -1;
+          content.setAttribute("aria-hidden", String(!active));
+        });
+
+        if (moveFocus) triggers[nextIndex].focus();
+        announce(triggers[nextIndex].getAttribute("aria-label").replace("Open", "Opened"));
+      }
+
+      triggers.forEach(function (trigger, index) {
+        trigger.addEventListener("click", function () { activatePanel(index, false); });
+        trigger.addEventListener("keydown", function (event) {
+          let nextIndex = index;
+
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % panels.length;
+          else if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + panels.length) % panels.length;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = panels.length - 1;
+          else return;
+
+          event.preventDefault();
+          activatePanel(nextIndex, true);
+        });
+      });
+
+      const initialIndex = Math.max(0, panels.findIndex(function (panel) { return panel.classList.contains("is-active"); }));
+      activatePanel(initialIndex, false);
     });
 
     const quotes = [

@@ -6307,3 +6307,47 @@ html body main.page-shell .body-section h2{font-weight:700!important}
 /* Section 59 transparent subject integration on pure black. */
 html body main.page-shell .rf-59{background:#000!important}
 html body main.page-shell .rf-59 .rf-method>img{object-fit:contain!important;object-position:center bottom!important;filter:grayscale(1) contrast(1.04)!important;transform:none!important}
+/* Section 82 full-width performance accordion. */
+html body main.page-shell .nf-82{width:100%;padding:0;overflow:hidden;background:#050806}
+html body main.page-shell .nf-performance-accordion{display:flex;width:100%;height:clamp(760px,52vw,1000px);min-height:760px;overflow:hidden;background:#050806}
+html body main.page-shell .nf-performance-panel{position:relative;min-width:0;flex:0 1 clamp(160px,18vw,350px);overflow:hidden;border-right:1px solid rgba(255,255,255,.2);isolation:isolate;transition:flex-basis .72s cubic-bezier(.22,1,.36,1),flex-grow .72s cubic-bezier(.22,1,.36,1)}
+html body main.page-shell .nf-performance-panel:last-child{border-right:0}
+html body main.page-shell .nf-performance-panel.is-active{flex:1 1 auto}
+html body main.page-shell .nf-performance-panel__image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(1) contrast(1.08);transform:scale(1.015);transition:filter .55s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+html body main.page-shell .nf-performance-panel::after{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.52),rgba(0,0,0,.18) 58%,rgba(0,0,0,.48));content:"";transition:background .55s ease}
+html body main.page-shell .nf-performance-panel:not(.is-active)::after{background:rgba(0,0,0,.42)}
+html body main.page-shell .nf-performance-panel.is-active .nf-performance-panel__image{filter:grayscale(1) contrast(1.04);transform:scale(1)}
+html body main.page-shell .nf-performance-panel__rail{position:absolute;z-index:4;top:8%;bottom:8%;left:50%;display:grid;width:clamp(110px,10.4vw,200px);place-items:center;margin:0;padding:18px 8px;border:0;border-radius:4px!important;background:#000;color:#fff;cursor:pointer;transform:translateX(-50%);transition:left .72s cubic-bezier(.22,1,.36,1),background-color .35s ease,color .35s ease,width .72s cubic-bezier(.22,1,.36,1)}
+html body main.page-shell .nf-performance-panel.is-active .nf-performance-panel__rail{left:clamp(76px,11.8vw,226px);background:#fff;color:#050806}
+html body main.page-shell .nf-performance-panel__rail>span{display:flex;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:0}
+html body main.page-shell .nf-performance-panel__rail>span>span{display:block;font-size:clamp(52px,5vw,96px)!important;font-weight:700;line-height:.82;letter-spacing:0}
+html body main.page-shell .nf-performance-panel__rail:focus-visible{outline:4px solid var(--lime);outline-offset:-8px}
+html body main.page-shell .nf-performance-panel__content{position:absolute;z-index:3;top:50%;right:clamp(30px,4vw,78px);left:clamp(250px,25vw,480px);max-width:650px;color:#fff;opacity:0;visibility:hidden;transform:translateY(calc(-50% + 28px));transition:opacity .28s ease,visibility 0s linear .32s,transform .48s cubic-bezier(.22,1,.36,1)}
+html body main.page-shell .nf-performance-panel.is-active .nf-performance-panel__content{opacity:1;visibility:visible;transform:translateY(-50%);transition-delay:.25s,.25s,.25s}
+html body main.page-shell .nf-performance-panel__content .nf-kicker{margin:0 0 24px;color:#fff!important;font-size:16px!important;font-weight:800!important;letter-spacing:.16em;text-transform:uppercase}
+html body main.page-shell .nf-performance-panel__content h2{max-width:7ch;margin:0 0 42px;color:#fff;font-size:clamp(62px,6.7vw,112px);font-weight:700!important;line-height:.82;letter-spacing:-.065em}
+html body main.page-shell .nf-performance-panel__content a{display:inline-flex;min-height:60px;align-items:center;justify-content:center;padding:15px 28px;border:1px solid #fff;border-radius:4px;background:#fff;color:#050806;font-size:17px!important;font-weight:700;transition:background-color .2s ease,color .2s ease}
+html body main.page-shell .nf-performance-panel__content a:hover,html body main.page-shell .nf-performance-panel__content a:focus-visible{background:#000;color:#fff}
+@media (max-width:991.98px){
+  html body main.page-shell .nf-performance-accordion{height:800px;min-height:800px}
+  html body main.page-shell .nf-performance-panel{flex-basis:112px}
+  html body main.page-shell .nf-performance-panel__rail{top:6%;bottom:6%;width:90px}
+  html body main.page-shell .nf-performance-panel.is-active .nf-performance-panel__rail{left:72px;width:104px}
+  html body main.page-shell .nf-performance-panel__rail>span>span{font-size:48px!important}
+  html body main.page-shell .nf-performance-panel__content{right:28px;left:150px}
+  html body main.page-shell .nf-performance-panel__content h2{font-size:clamp(54px,8vw,78px)}
+}
+@media (max-width:767.98px){
+  html body main.page-shell .nf-performance-accordion{height:720px;min-height:720px}
+  html body main.page-shell .nf-performance-panel{flex-basis:64px}
+  html body main.page-shell .nf-performance-panel__rail{top:22px;bottom:22px;width:54px;padding:10px 4px;border-radius:0!important}
+  html body main.page-shell .nf-performance-panel.is-active .nf-performance-panel__rail{left:45px;width:66px}
+  html body main.page-shell .nf-performance-panel__rail>span>span{font-size:30px!important;line-height:.86}
+  html body main.page-shell .nf-performance-panel__content{right:18px;left:98px;max-width:none}
+  html body main.page-shell .nf-performance-panel__content .nf-kicker{margin-bottom:18px;font-size:11px!important;line-height:1.4}
+  html body main.page-shell .nf-performance-panel__content h2{margin-bottom:30px;font-size:clamp(39px,11vw,58px);line-height:.86}
+  html body main.page-shell .nf-performance-panel__content a{min-height:52px;padding:13px 18px;font-size:14px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html body main.page-shell .nf-performance-panel,html body main.page-shell .nf-performance-panel__image,html body main.page-shell .nf-performance-panel__rail,html body main.page-shell .nf-performance-panel__content{transition:none!important}
+}

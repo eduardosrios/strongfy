@@ -99,15 +99,40 @@
 
     <!-- Body 82 — interactive performance comparison -->
     <section class="body-section rf-section nf-section nf-82" data-section="82" data-source="section-82">
-      <div class="container-fluid p-0">
-        <div class="nf-before-after" data-before-after style="--compare-position:52%">
-          <img class="nf-before-after__before" src="assets/images/body/training-floor.webp" alt="Athlete before structured coaching">
-          <div class="nf-before-after__after"><img src="assets/images/body/strength-lift.webp" alt="Athlete performing a coached strength session"></div>
-          <div class="nf-before-after__copy"><p class="nf-kicker">Strongfy performance</p><h2>Build Strength<br>That Shows Up</h2><a href="#contact">Start your plan</a></div>
-          <span class="nf-before-after__label nf-before-after__label--before">Before</span><span class="nf-before-after__label nf-before-after__label--after">After</span>
-          <input type="range" min="8" max="92" value="52" aria-label="Compare training progress" data-compare-range>
-          <span class="nf-before-after__handle" aria-hidden="true"><i class="fa-solid fa-arrows-left-right"></i></span>
-        </div>
+      <div class="nf-performance-accordion" data-performance-accordion role="tablist" aria-label="Strongfy performance principles">
+        <article class="nf-performance-panel is-active" data-performance-panel role="presentation">
+          <img class="nf-performance-panel__image" src="assets/images/body/training-floor.webp" alt="Athlete training with free weights">
+          <button class="nf-performance-panel__rail" type="button" role="tab" id="performance-tab-science" aria-selected="true" aria-expanded="true" aria-controls="performance-panel-science" data-performance-trigger aria-label="Open Science panel">
+            <span aria-hidden="true"><span>S</span><span>C</span><span>I</span><span>E</span><span>N</span><span>C</span><span>E</span></span>
+          </button>
+          <div class="nf-performance-panel__content" id="performance-panel-science" role="tabpanel" aria-labelledby="performance-tab-science" data-performance-content>
+            <p class="nf-kicker">Strongfy performance</p>
+            <h2>Build Strength<br>That Shows Up</h2>
+            <a href="#contact">Start your plan</a>
+          </div>
+        </article>
+        <article class="nf-performance-panel" data-performance-panel role="presentation">
+          <img class="nf-performance-panel__image" src="assets/images/body/strength-lift.webp" alt="Athlete following a structured strength method">
+          <button class="nf-performance-panel__rail" type="button" role="tab" id="performance-tab-method" aria-selected="false" aria-expanded="false" aria-controls="performance-panel-method" data-performance-trigger aria-label="Open Method panel">
+            <span aria-hidden="true"><span>M</span><span>E</span><span>T</span><span>H</span><span>O</span><span>D</span></span>
+          </button>
+          <div class="nf-performance-panel__content" id="performance-panel-method" role="tabpanel" aria-labelledby="performance-tab-method" data-performance-content aria-hidden="true">
+            <p class="nf-kicker">Strongfy coaching</p>
+            <h2>A Method Built<br>Around You</h2>
+            <a href="#contact">Meet your method</a>
+          </div>
+        </article>
+        <article class="nf-performance-panel" data-performance-panel role="presentation">
+          <img class="nf-performance-panel__image" src="assets/images/body/athlete-curl.webp" alt="Athlete developing practical training power">
+          <button class="nf-performance-panel__rail" type="button" role="tab" id="performance-tab-power" aria-selected="false" aria-expanded="false" aria-controls="performance-panel-power" data-performance-trigger aria-label="Open Power panel">
+            <span aria-hidden="true"><span>P</span><span>O</span><span>W</span><span>E</span><span>R</span></span>
+          </button>
+          <div class="nf-performance-panel__content" id="performance-panel-power" role="tabpanel" aria-labelledby="performance-tab-power" data-performance-content aria-hidden="true">
+            <p class="nf-kicker">Strongfy power</p>
+            <h2>Train Power<br>You Can Use</h2>
+            <a href="#contact">Build your power</a>
+          </div>
+        </article>
       </div>
     </section>
 
