@@ -6301,3 +6301,5 @@ html body main.page-shell .rf-dot-kicker{gap:0!important}
 html body main.page-shell .gallery-marquee__label{justify-content:flex-start!important}
 html body main.page-shell :is(.section--paper,.section--lime,.nf-light) :is(.section-kicker,.nf-kicker,.rf-dot-kicker,.nf-quote-eyebrow),html body main.page-shell :is(.section--paper,.section--lime,.nf-light) .gallery-marquee__label>span:first-child{color:var(--ink)!important}
 html body main.page-shell .section-index{display:none!important}
+/* Standardize large body-section titles; hero typography remains intentionally independent. */
+html body main.page-shell .body-section h2{font-weight:700!important}
