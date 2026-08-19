@@ -728,7 +728,6 @@
         title.style.setProperty("--hero-title-fit", fittedSizeValue);
         if (hero && title === hero.querySelector(".hero-title")) {
           hero.style.setProperty("--hero-slogan-font-size", fittedSizeValue);
-          hero.style.setProperty("--hero-slogan-font-family", titleStyle.fontFamily);
           hero.style.setProperty("--hero-slogan-font-weight", titleStyle.fontWeight);
         }
       });
