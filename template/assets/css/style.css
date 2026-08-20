@@ -3616,9 +3616,9 @@ html body .hero .hero-title .hero-title__accent{
 }
 @media (min-width:1200px){
   .hero-feature-cards:not(.is-expanded){
-    --hero-feature-card-width:275px;
+    --hero-feature-card-width:260px;
     --hero-feature-highlight-height:calc(260px / 1.2);
-    width:min(100%,1100px);
+    width:min(100%,1040px);
     grid-template-columns:repeat(4,var(--hero-feature-card-width));
     grid-auto-rows:calc(260px / 1.2);
   }
@@ -3735,7 +3735,7 @@ html body .hero .hero-feature-more .hero-feature-more__label{
   .hero-feature-cards::before{transition:none}
 }
 .hero-feature-cards.is-expanded{
-  width:100%;
+  width:min(100%,1300px);
   padding:0;
   grid-template-columns:repeat(var(--hero-feature-columns,1),var(--hero-feature-card-width,260px));
   justify-content:start;

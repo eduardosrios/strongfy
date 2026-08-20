@@ -569,7 +569,7 @@
 
       function layoutExpandedCards() {
         const availableWidth = grid.parentElement.getBoundingClientRect().width;
-        const columns = Math.max(1, Math.floor((availableWidth + 0.5) / cardWidth));
+        const columns = Math.min(5, Math.max(1, Math.floor((availableWidth + 0.5) / cardWidth)));
 
         grid.style.setProperty("--hero-feature-columns", String(columns));
         allCards.forEach(function (card, index) {
