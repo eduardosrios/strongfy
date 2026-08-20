@@ -3616,9 +3616,14 @@ html body .hero .hero-title .hero-title__accent{
 }
 @media (min-width:1200px){
   .hero-feature-cards:not(.is-expanded){
-    width:min(100%,1040px);
+    --hero-feature-card-width:275px;
+    --hero-feature-highlight-height:calc(260px / 1.2);
+    width:min(100%,1100px);
     grid-template-columns:repeat(4,var(--hero-feature-card-width));
+    grid-auto-rows:calc(260px / 1.2);
   }
+  .hero-feature-cards:not(.is-expanded) > .hero-feature-card,
+  .hero-feature-cards:not(.is-expanded) > .hero-feature-more{height:calc(260px / 1.2);aspect-ratio:auto}
 }
 .hero-feature-card{
   position:relative;
