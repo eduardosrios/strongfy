@@ -4364,7 +4364,7 @@ html body main.page-shell .nf-76 .nf-category-rail{position:relative;overflow:hi
 
 .nf-78{overflow:hidden;padding:8px 0;background:#fff}
 .nf-service-mosaic-shell{position:relative}.nf-service-mosaic{display:flex!important;flex-wrap:wrap;width:100%;margin:0!important}
-.nf-service-mosaic article{position:relative;max-width:none!important;height:385px;min-height:385px!important}
+.nf-service-mosaic article{position:relative;max-width:none!important;height:385px;min-height:385px!important;min-height:45vh!important}
 html body main.page-shell .body-section.rf-section.nf-78 :is(.nf-service-mosaic-shell,.nf-service-mosaic,.nf-service-mosaic article,.nf-service-mosaic__image img,.nf-service-mosaic__image video){border-radius:0!important}
 .nf-service-mosaic__image img,.nf-service-mosaic__image video{width:100%;height:100%;object-fit:cover;filter:none}
 .nf-service-mosaic__copy,.nf-service-mosaic__copy:nth-child(4){display:flex;align-items:center;justify-content:center;padding:34px;background:#151615;color:#fff;text-align:center}
