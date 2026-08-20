@@ -6443,3 +6443,10 @@ html body main.page-shell .nf-performance-panel__content a:hover,html body main.
 @media (prefers-reduced-motion:reduce){
   html body main.page-shell .nf-performance-panel,html body main.page-shell .nf-performance-panel__image,html body main.page-shell .nf-performance-panel__rail,html body main.page-shell .nf-performance-panel__content{transition:none!important}
 }
+/* Hero card controls intentionally suppress browser focus rings. */
+html body main.page-shell .hero .hero-feature-cards > :is(.hero-feature-card,.hero-feature-more,.hero-video-cta):is(:focus,:focus-visible){
+  outline:0!important;
+  outline-offset:0!important;
+  box-shadow:none!important;
+  -webkit-tap-highlight-color:transparent;
+}
