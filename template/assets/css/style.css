@@ -3856,7 +3856,7 @@ html body main.page-shell .hero .hero__frame{
   position:relative;
   height:auto;
   min-height:0;
-  padding-top:55px;
+  padding-top:130px;
   padding-bottom:96px;
 }
 html body main.page-shell .hero .hero-keywords{
@@ -3867,7 +3867,7 @@ html body main.page-shell .hero .hero__copy{
   position:static;
   inset:auto;
   width:100%;
-  margin-top:48px;
+  margin-top:21px;
   transform:none;
 }
 html body main.page-shell .hero--comparison{
