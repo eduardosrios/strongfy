@@ -3696,9 +3696,9 @@ html body .hero .hero-title .hero-title__accent{
   display:flex;
   min-width:0;
   aspect-ratio:1.2;
-  align-items:center;
+  align-items:flex-start;
   gap:18px;
-  padding:24px;
+  padding:clamp(16px,2vw,24px);
   border:0;
   border-radius:0;
   background:transparent;
@@ -3718,9 +3718,7 @@ html body .hero .hero-title .hero-title__accent{
   transition:transform .25s ease;
 }
 .hero-video-cta__icon svg{display:block;width:28px;height:28px;fill:currentColor}
-.hero-video-cta__copy{display:flex;min-width:0;flex-direction:column;gap:5px}
-html body .hero .hero-video-cta__copy strong{font-size:20px!important;font-weight:700;line-height:1.05}
-html body .hero .hero-video-cta__copy small{font-size:14px!important;font-weight:500;line-height:1.25}
+html body .hero .hero-video-cta__label{max-width:11ch;margin:0;font-family:var(--font-display)!important;font-size:20px!important;font-weight:400!important;letter-spacing:-.035em;line-height:1.08}
 .hero-video-cta:is(:hover,:focus-visible) .hero-video-cta__icon{transform:scale(1.08)}
 .hero-feature-more{
   position:relative;
