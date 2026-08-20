@@ -3576,7 +3576,7 @@ html body .hero .hero-title .hero-title__accent{
   border-bottom:0;
 }
 .hero-title-options + .hero-feature-cards{
-  margin-top:96px;
+  margin-top:90px;
 }
 .hero-feature-cards{
   --hero-feature-card-width:260px;
@@ -3856,8 +3856,8 @@ html body main.page-shell .hero .hero__frame{
   position:relative;
   height:auto;
   min-height:0;
-  padding-top:115px;
-  padding-bottom:96px;
+  padding-top:90px;
+  padding-bottom:90px;
 }
 html body main.page-shell .hero .hero-keywords{
   position:static;
