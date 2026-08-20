@@ -3687,7 +3687,7 @@ html body .hero .hero-title .hero-title__accent{
   max-width:11ch;
   margin:0;
   font-family:var(--font-display);
-  font-size:clamp(15px,1.55vw,21px);
+  font-size:20px;
   font-weight:600;
   letter-spacing:-.035em;
   line-height:1.08;
