@@ -4363,7 +4363,7 @@ html body main.page-shell .nf-76 .nf-category-rail{position:relative;overflow:hi
 .nf-product-labels article>button{position:absolute;right:0;bottom:18px;width:42px;height:42px;border:0;background:transparent}
 
 .nf-78{overflow:hidden;padding:8px 0;background:#fff}
-.nf-service-mosaic-shell{position:relative}.nf-service-mosaic{display:flex!important;flex-wrap:wrap;margin:0!important}
+.nf-service-mosaic-shell{position:relative}.nf-service-mosaic{display:flex!important;flex-wrap:wrap;width:100%;margin:0!important}
 .nf-service-mosaic article{position:relative;max-width:none!important;height:385px;min-height:385px!important}
 .nf-service-mosaic__image img,.nf-service-mosaic__image video{width:100%;height:100%;object-fit:cover;filter:none}
 .nf-service-mosaic__copy,.nf-service-mosaic__copy:nth-child(4){display:flex;align-items:center;justify-content:center;padding:34px;background:#151615;color:#fff;text-align:center}
@@ -4371,12 +4371,8 @@ html body main.page-shell .nf-76 .nf-category-rail{position:relative;overflow:hi
 html body main.page-shell .body-section.rf-section.nf-78 .nf-service-mosaic__copy>p{max-width:29ch;margin-bottom:22px;color:rgba(255,255,255,.58);font-size:13px!important;line-height:1.55}
 .nf-service-mosaic__copy a{min-height:38px;padding:9px 18px;border-radius:2px;background:#fff;color:#111;font-size:12px!important}
 @media (min-width:992px){
-  .nf-service-mosaic-shell{--nf-78-bleed:calc((100vw - 100%)/2)}
-  .nf-service-mosaic-shell::before,.nf-service-mosaic-shell::after{position:absolute;z-index:0;width:var(--nf-78-bleed);height:50%;background:#151615;content:""}
-  .nf-service-mosaic-shell::before{top:0;right:calc(var(--nf-78-bleed) * -1)}
-  .nf-service-mosaic-shell::after{bottom:0;left:calc(var(--nf-78-bleed) * -1)}
-  .nf-service-mosaic__image:first-child img{width:calc(100% + var(--nf-78-bleed));max-width:none;margin-left:calc(var(--nf-78-bleed) * -1)}
-  .nf-service-mosaic__image:last-child img{width:calc(100% + var(--nf-78-bleed));max-width:none}
+  .nf-service-mosaic__copy:nth-child(4){padding-right:max(34px,5vw)}
+  .nf-service-mosaic__copy:nth-child(5){padding-left:max(34px,5vw)}
 }
 
 .nf-79 .nf-shell{min-height:810px;padding-top:70px;padding-bottom:70px}
