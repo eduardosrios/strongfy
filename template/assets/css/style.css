@@ -3680,10 +3680,7 @@ html body .hero .hero-title .hero-title__accent{
   transition:color .18s ease;
 }
 .hero-feature-cards > .hero-feature-card:nth-child(-n + 3) h3{font-weight:400}
-.hero-feature-card:focus-visible{
-  outline:1px dashed currentColor;
-  outline-offset:-8px;
-}
+.hero-feature-card:focus-visible,.hero-feature-more:focus-visible,.hero-video-cta:focus-visible{outline:none;box-shadow:none}
 .hero-feature-card h3{
   max-width:11ch;
   margin:0;
@@ -3760,10 +3757,7 @@ html body .hero .hero-feature-more .hero-feature-more__label{
 .hero-feature-more[hidden]{
   display:none!important;
 }
-.hero-feature-more:focus-visible{
-  outline:1px dashed currentColor;
-  outline-offset:-8px;
-}
+
 @media (prefers-reduced-motion:reduce){
   .hero-feature-cards::before{transition:none}
 }
