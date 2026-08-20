@@ -4370,6 +4370,8 @@ html body main.page-shell .nf-76 .nf-category-rail{position:relative;overflow:hi
 .nf-service-mosaic__copy,.nf-service-mosaic__copy:nth-child(4){display:flex;align-items:center;justify-content:center;padding:34px;background:#151615;color:#fff;text-align:center}
 .nf-service-mosaic__copy h2{margin-bottom:16px;font-size:24px;font-weight:700;letter-spacing:.01em;text-transform:uppercase}
 .nf-service-mosaic__copy-inner{display:flex;width:100%;max-width:100%;min-width:0;flex-direction:column;align-items:center}
+.nf-service-mosaic__copy:nth-child(-n+4) .nf-service-mosaic__copy-inner{align-items:flex-start;text-align:left}
+.nf-service-mosaic__copy:nth-child(n+5) .nf-service-mosaic__copy-inner{align-items:flex-end;text-align:right}
 .nf-service-mosaic__copy-inner>*{max-width:100%}
 html body main.page-shell .body-section.rf-section.nf-78 .nf-service-mosaic__copy-inner>p{width:100%;max-width:100%;margin-bottom:22px;color:rgba(255,255,255,.58);font-size:16px!important;line-height:1.4;overflow-wrap:anywhere;white-space:normal}
 .nf-service-mosaic__copy a{min-height:38px;padding:9px 18px;border-radius:2px;background:#fff;color:#111;font-size:12px!important}
