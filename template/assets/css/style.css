@@ -6327,7 +6327,7 @@ html body main.page-shell .nf-performance-panel__rail:focus-visible{outline:4px 
 html body main.page-shell .nf-performance-panel__content{position:absolute;z-index:3;top:50%;right:var(--nf-82-gap);left:calc(var(--nf-82-gap) + var(--nf-82-rail-width) + var(--nf-82-gap));max-width:650px;color:#fff;opacity:0;visibility:hidden;transform:translateY(calc(-50% + 28px));transition:opacity .28s ease,visibility 0s linear .32s,transform .48s cubic-bezier(.22,1,.36,1)}
 html body main.page-shell .nf-performance-panel.is-active .nf-performance-panel__content{opacity:1;visibility:visible;transform:translateY(-50%);transition-delay:.25s,.25s,.25s}
 html body main.page-shell .nf-performance-panel__content .nf-kicker{margin:0 0 24px;color:#fff!important;font-size:16px!important;font-weight:800!important;letter-spacing:.16em;text-transform:uppercase}
-html body main.page-shell .nf-performance-panel__content h2{margin:0 0 42px;color:#fff;font-size:var(--nf-82-title-size)!important;font-weight:700!important;line-height:.82;letter-spacing:-.065em}
+html body main.page-shell .nf-performance-panel__content h2{margin:0 0 42px;color:#fff;font-size:clamp(48px,5.5vw,80px)!important;font-weight:700!important;line-height:.82;letter-spacing:-.065em}
 html body main.page-shell .nf-performance-panel__content a{display:inline-flex;min-height:60px;align-items:center;justify-content:center;padding:15px 28px;border:1px solid #fff;border-radius:4px;background:#fff;color:#050806;font-size:17px!important;font-weight:700;transition:background-color .2s ease,color .2s ease}
 html body main.page-shell .nf-performance-panel__content a:hover,html body main.page-shell .nf-performance-panel__content a:focus-visible{background:#000;color:#fff}
 @media (max-width:991.98px){
