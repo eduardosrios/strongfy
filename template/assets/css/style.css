@@ -4369,11 +4369,14 @@ html body main.page-shell .nf-76 .nf-category-rail{position:relative;overflow:hi
 .nf-service-mosaic__image img,.nf-service-mosaic__image video{width:100%;height:100%;object-fit:cover;filter:none}
 .nf-service-mosaic__copy,.nf-service-mosaic__copy:nth-child(4){display:flex;align-items:center;justify-content:center;padding:34px;background:#151615;color:#fff;text-align:center}
 .nf-service-mosaic__copy h2{margin-bottom:16px;font-size:24px;font-weight:700;letter-spacing:.01em;text-transform:uppercase}
-html body main.page-shell .body-section.rf-section.nf-78 .nf-service-mosaic__copy>p{max-width:29ch;margin-bottom:22px;color:rgba(255,255,255,.58);font-size:13px!important;line-height:1.55}
+html body main.page-shell .body-section.rf-section.nf-78 .nf-service-mosaic__copy>p{max-width:none;margin-bottom:22px;color:rgba(255,255,255,.58);font-size:16px!important;line-height:1.4}
 .nf-service-mosaic__copy a{min-height:38px;padding:9px 18px;border-radius:2px;background:#fff;color:#111;font-size:12px!important}
 @media (min-width:992px){
   .nf-service-mosaic__copy:nth-child(4){padding-right:max(34px,5vw)}
   .nf-service-mosaic__copy:nth-child(5){padding-left:max(34px,5vw)}
+}
+@media (min-width:1200px){
+  html body main.page-shell .body-section.rf-section.nf-78 .nf-service-mosaic__copy>p{white-space:nowrap}
 }
 
 .nf-79 .nf-shell{min-height:810px;padding-top:70px;padding-bottom:70px}
