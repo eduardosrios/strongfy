@@ -1,8 +1,8 @@
 :root {
-  --ink: #050806;
-  --ink-soft: #0a100d;
+  --ink: #000;
+  --ink-soft: #000;
   --lime: #fff;
-  --accent-contrast: #050806;
+  --accent-contrast: #000;
   --white: #fff;
   --paper: #f4f4ef;
   --line: rgba(255, 255, 255, 0.18);
@@ -3599,7 +3599,7 @@ html body .hero .hero-title .hero-title__accent{
   left:0;
   width:var(--hero-feature-highlight-width);
   height:var(--hero-feature-highlight-height);
-  background:#050505;
+  background:#000;
   opacity:0;
   pointer-events:none;
   transform:translate3d(var(--hero-feature-highlight-x),var(--hero-feature-highlight-y),0);
@@ -6321,12 +6321,12 @@ html body [data-section="22"] .accordion-body p{
 }
 /* Contextual monochrome accent system: dark on light, light on dark. */
 html body :is(.hero,.section--paper,.nf-section.nf-light){
-  --lime:#050806;
+  --lime:#000;
   --accent-contrast:#fff;
 }
 html body .section--lime{
   background:#fff;
-  color:#050806;
+  color:#000;
 }
 html body .scroll-progress span{
   background:#fff;
