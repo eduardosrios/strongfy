@@ -3842,6 +3842,57 @@ html body .hero .hero-feature-more .hero-feature-more__label{
 }
 
 /* New reference sections 73–96: shared visual system and sections 73–80. */
+/* Hero flow refactor: wrappers size from content, not coordinates. */
+html body main.page-shell .hero,
+html body main.page-shell .hero:has(.hero-feature-cards.is-expanded){
+  height:auto;
+  min-height:0;
+}
+html body main.page-shell .hero-nav{
+  position:relative;
+  inset:auto;
+}
+html body main.page-shell .hero .hero__frame{
+  position:relative;
+  height:auto;
+  min-height:0;
+  padding-top:55px;
+  padding-bottom:96px;
+}
+html body main.page-shell .hero .hero-keywords{
+  position:static;
+  inset:auto;
+}
+html body main.page-shell .hero .hero__copy{
+  position:static;
+  inset:auto;
+  width:100%;
+  margin-top:48px;
+  transform:none;
+}
+html body main.page-shell .hero--comparison{
+  height:auto;
+  min-height:0;
+}
+html body main.page-shell .hero--comparison .hero__frame{
+  padding-top:96px;
+  padding-bottom:96px;
+}
+html body main.page-shell .hero--comparison .hero__copy{
+  margin-top:0;
+}
+@media (max-width:991.98px){
+  html body main.page-shell .hero .hero__frame{padding-top:44px;padding-bottom:72px}
+  html body main.page-shell .hero .hero__copy{margin-top:40px}
+  html body main.page-shell .hero--comparison .hero__frame{padding-top:72px;padding-bottom:72px}
+  html body main.page-shell .hero--comparison .hero__copy{margin-top:0}
+}
+@media (max-width:767.98px){
+  html body main.page-shell .hero .hero__frame{padding-top:36px;padding-bottom:56px}
+  html body main.page-shell .hero .hero__copy{margin-top:36px}
+  html body main.page-shell .hero--comparison .hero__frame{padding-top:56px;padding-bottom:56px}
+  html body main.page-shell .hero--comparison .hero__copy{margin-top:0}
+}
 .nf-section{position:relative;width:100%;overflow:hidden;background:#070907;color:var(--white)}
 .nf-section.nf-light{background:#f5f5f0;color:var(--ink)}
 .nf-section .nf-shell{width:100%;max-width:1320px;padding:108px 15px}
