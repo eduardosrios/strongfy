@@ -6451,3 +6451,20 @@ html body main.page-shell .hero .hero-feature-cards > :is(.hero-feature-card,.he
   box-shadow:none!important;
   -webkit-tap-highlight-color:transparent;
 }
+/* Strongfy video lightbox */
+.glightbox-container{font-family:var(--font-display);--plyr-color-main:#fff}
+.goverlay{background:rgba(0,0,0,.96)!important}
+.glightbox-clean .gslide-video .gslide-media{width:min(92vw,1280px)!important;max-width:min(92vw,1280px)!important;background:#000;box-shadow:0 28px 90px rgba(0,0,0,.68)}
+.glightbox-clean .gclose,.glightbox-clean .gnext,.glightbox-clean .gprev{width:64px;height:64px;border:1px solid rgba(255,255,255,.42);border-radius:0!important;background:#000!important;opacity:1}
+.glightbox-clean .gclose{top:24px;right:24px;width:52px;height:52px}
+.glightbox-clean .gnext{right:24px}
+.glightbox-clean .gprev{left:24px}
+.glightbox-clean :is(.gclose,.gnext,.gprev):is(:hover,:focus-visible){border-color:#fff;outline:0;box-shadow:none}
+.glightbox-container .plyr{--plyr-video-control-color:#fff;--plyr-video-control-background-hover:rgba(255,255,255,.18)}
+@media(max-width:767.98px){
+  .glightbox-clean .gslide-video .gslide-media{width:100vw!important;max-width:100vw!important}
+  .glightbox-clean .gclose{top:12px;right:12px}
+  .glightbox-clean .gnext,.glightbox-clean .gprev{width:48px;height:56px}
+  .glightbox-clean .gnext{right:8px}
+  .glightbox-clean .gprev{left:8px}
+}

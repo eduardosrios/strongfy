@@ -560,6 +560,60 @@
     });
   });
 
+  function bindHeroVideoGallery() {
+    const trigger = document.querySelector(".hero-video-cta");
+    if (!trigger || trigger.dataset.videoGalleryReady === "true") return;
+    if (typeof window.GLightbox !== "function") {
+      console.error("GLightbox failed to load.");
+      return;
+    }
+
+    const gallery = window.GLightbox({
+      elements: [
+        {
+          href: "https://www.youtube.com/watch?v=UrZlTz8NMr0",
+          type: "video",
+          source: "youtube",
+          width: "92vw"
+        },
+        {
+          href: "https://www.youtube.com/watch?v=8ScuY__KI24",
+          type: "video",
+          source: "youtube",
+          width: "92vw"
+        }
+      ],
+      autoplayVideos: true,
+      autofocusVideos: false,
+      videosWidth: "92vw",
+      loop: true,
+      touchNavigation: true,
+      keyboardNavigation: true,
+      closeOnOutsideClick: true,
+      openEffect: "fade",
+      closeEffect: "fade",
+      slideEffect: "slide",
+      plyr: {
+        css: "assets/vendor/plyr/css/plyr.css",
+        js: "assets/vendor/plyr/js/plyr.min.js",
+        config: {
+          autoplay: true,
+          ratio: "16:9",
+          youtube: {
+            noCookie: true,
+            rel: 0,
+            showinfo: 0,
+            iv_load_policy: 3
+          }
+        }
+      }
+    });
+
+    trigger.dataset.videoGalleryReady = "true";
+    trigger.addEventListener("click", function () {
+      gallery.openAt(0);
+    });
+  }
   function bindHeroFeatureCardToggles() {
     document.querySelectorAll(".hero-feature-more").forEach(function (button) {
       const grid = button.closest(".hero-feature-cards");
@@ -1111,6 +1165,7 @@
   bindReferenceSectionInteractions();
   bindHeroFeatureCardToggles();
   bindHeroFeatureCardHighlights();
+  bindHeroVideoGallery();
   fitHeroTitles();
   $("[data-day='mon']").trigger("click");
 })(jQuery);
