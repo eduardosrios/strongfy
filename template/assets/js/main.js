@@ -983,11 +983,25 @@
         requestAnimationFrame(function () { requestAnimationFrame(function () { profile?.classList.remove("is-switching"); }); });
         if (announceChange) announce(button.dataset.coachName + " profile shown.");
       }
+      function showCoachProfile(button) {
+        activateCoach(button, false);
+        const rowCenter = button.offsetTop + (button.offsetHeight / 2);
+        directory.style.setProperty("--coach-profile-y", rowCenter + "px");
+        profile?.classList.add("is-visible");
+        profile?.setAttribute("aria-hidden", "false");
+      }
+      function hideCoachProfile() {
+        profile?.classList.remove("is-visible");
+        profile?.setAttribute("aria-hidden", "true");
+      }
       directory.querySelectorAll("[data-coach-name]").forEach(function (button) {
-        button.addEventListener("pointerenter", function () { activateCoach(button, false); });
-        button.addEventListener("focus", function () { activateCoach(button, false); });
+        button.addEventListener("pointerenter", function () { showCoachProfile(button); });
+        button.addEventListener("pointerleave", hideCoachProfile);
+        button.addEventListener("focus", function () { showCoachProfile(button); });
+        button.addEventListener("blur", hideCoachProfile);
         button.addEventListener("click", function () { activateCoach(button, true); });
       });
+
     });
 
     document.querySelectorAll(".nf-class-library article").forEach(function (card) {
