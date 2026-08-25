@@ -3691,7 +3691,7 @@ html body .hero .hero-title .hero-title__accent{
 .hero-video-cta{
   position:relative;
   z-index:1;
-  transform:translateY(-4px);
+  transform:translateY(-3px);
   display:flex;
   min-width:0;
   aspect-ratio:1.2;
