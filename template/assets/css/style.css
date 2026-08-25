@@ -3520,7 +3520,7 @@ html body .hero .hero__copy .hero-title{
   transform-origin:left top;
 }
 html body .hero .hero__copy .hero-title--strongfy{
-  font-weight:700!important;
+  font-weight:400!important;
 }
 html body .hero #hero-title{
   position:relative;
