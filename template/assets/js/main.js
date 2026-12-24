@@ -1,8 +1,6 @@
 (function ($) {
   "use strict";
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   $(document).on("click", "a[href^='#']", function (event) {
     const targetId = this.getAttribute("href");
 
@@ -19,7 +17,7 @@
 
     event.preventDefault();
     $target.get(0).scrollIntoView({
-      behavior: reducedMotion ? "auto" : "smooth",
+      behavior: "smooth",
       block: "start"
     });
 
@@ -118,7 +116,7 @@
       const target = Number(element.dataset.count);
       const prefix = element.dataset.countPrefix || "";
       const suffix = element.dataset.countSuffix || "";
-      const duration = reducedMotion ? 0 : 950;
+      const duration = 950;
       const start = performance.now();
       function render(now) {
         const progress = duration ? Math.min((now - start) / duration, 1) : 1;
@@ -133,7 +131,7 @@
   }, { threshold: 0.55 }) : null;
   $("[data-count]").each(function () { if (counterObserver) counterObserver.observe(this); });
 
-  if (!reducedMotion && "IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(function (entries, observer) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
@@ -436,9 +434,23 @@
     }
     const hero = document.querySelector(".hero");
     if (hero && !hero.querySelector(".reference-link")) hero.append(link("C", base + "hero/cutted-section/hero-cropped.webp", 80, "Open cropped hero reference"), link("O", base + "hero/original/hero-original.jpg", 10, "Open original hero reference"));
-    document.querySelectorAll(".body-section").forEach(function (section) {
+    document.querySelectorAll(".body-section, .strongfy-z-section").forEach(function (section) {
       if (section.querySelector(".reference-link")) return;
       const sectionNumber = String(section.dataset.section);
+      if (section.dataset.importedFrom) {
+        if (section.dataset.referenceCropped) {
+          const croppedLink = link("C", "#", 80, "Open cropped reference for section " + sectionNumber);
+          croppedLink.href = section.dataset.referenceCropped;
+          section.append(croppedLink);
+        }
+        if (section.dataset.referenceOriginal) {
+          const originalLink = link("O", "#", 10, "Open original reference for section " + sectionNumber);
+          originalLink.href = section.dataset.referenceOriginal;
+          section.append(originalLink);
+        }
+        section.append(sectionLink(section, sectionNumber), multiCopyButton());
+        return;
+      }
       const n = Number.parseInt(sectionNumber, 10);
       if (n >= 73 && n <= 96) {
         const part = n - 72;
@@ -845,7 +857,6 @@
     document.querySelectorAll("[data-commerce-rail]").forEach(function (rail) {
       const track = rail.querySelector("[data-rail-track]");
       const controls = Array.from(rail.querySelectorAll("[data-rail-direction]"));
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       let isMoving = false;
 
       controls.forEach(function (button) {
@@ -858,7 +869,7 @@
           if (direction === "next") track.append(track.firstElementChild);
           else track.prepend(track.lastElementChild);
 
-          if (!reduceMotion.matches && typeof items[0].animate === "function") {
+          if (typeof items[0].animate === "function") {
             isMoving = true;
             controls.forEach(function (control) { control.disabled = true; });
             items.forEach(function (item) {
