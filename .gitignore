@@ -23,6 +23,26 @@ yarn-error.log*
 
 # Source notes and asset research
 images/**/*.txt
+/images/
+/referencias/
+/texts/
+/design-qa.md
+/template/design-qa.md
+/template/assets/images/brands/SOURCES.md
+/MAIN DESIGN DETAILS.md
+
+# Local browser tooling, references, backups, and QA artifacts
+.playwright-mcp/
+test-results/
+/package.json
+/package-lock.json
+/*.zip
+/*.txt
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.avif
 
 # OS and editor metadata
 .DS_Store

@@ -150,9 +150,9 @@
     const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
     const progress = Math.min(window.scrollY / maxScroll, 1);
     const heroBottom = document.querySelector(".hero").getBoundingClientRect().bottom;
-    const contactTop = document.querySelector("#contact").getBoundingClientRect().top;
+    const membershipTop = document.querySelector("#membership")?.getBoundingClientRect().top ?? Infinity;
     $("#scrollProgressBar").css("transform", "scaleX(" + progress + ")");
-    $("#floatingTrial").toggleClass("is-visible", heroBottom < 0 && contactTop > window.innerHeight * 0.3);
+    $("#floatingTrial").toggleClass("is-visible", heroBottom < 0 && membershipTop > window.innerHeight * 0.3);
     $(".reveal-ready:not(.is-revealed)").each(function () {
       const rect = this.getBoundingClientRect();
       if (rect.top < window.innerHeight * 1.08 && rect.bottom > -80) this.classList.add("is-revealed");
@@ -475,6 +475,21 @@
     });
     const footer = document.querySelector(".site-footer");
     if (footer && !footer.querySelector(".reference-link")) footer.append(link("C", base + "footer/cutted-section/footer-cropped.webp", 80, "Open cropped footer reference"), link("O", base + "footer/original/footer-original.png", 10, "Open original footer reference"));
+    document.querySelectorAll("[data-section-controls]").forEach(function (section) {
+      const number = section.dataset.section;
+      if (!number) return;
+      const top = section.querySelector(":scope > a.reference-link") ? "120px" : "50px";
+      if (!section.querySelector(":scope > .reference-link--section")) {
+        const button = sectionLink(section, number);
+        button.style.top = top;
+        section.append(button);
+      }
+      if (!section.querySelector(":scope > .reference-link--multi")) {
+        const button = multiCopyButton();
+        button.style.top = top;
+        section.append(button);
+      }
+    });
   }
 
   function buildStickyTopbar() {
