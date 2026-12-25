@@ -6,11 +6,12 @@ The one-page experience presents training programs, memberships, coaches, fitnes
 
 ## Project Status
 
-The responsive hero, curated 55-section page body, footer, design system, and premium interaction layer are complete and release-ready.
+The master template contains 33 body sections, two hero alternatives, a store header, and a footer. Five separate HTML options provide curated page compositions for manual review and selection.
 
 ## Current Features
 
-- Responsive one-page layout with 55 distinct body sections
+- Master layout with 33 numbered body sections and review controls
+- Five standalone page options with 12–14 body sections, one hero, and a footer each
 - Program, class, membership, schedule, coach, journal, and conversion content
 - Interactive program selector, billing toggle, class filters, schedule reservations, accordion, carousel, and trial form
 - Scroll progress, section reveals, animated metrics, active navigation, rotating hero guidance, and contextual trial CTA
@@ -22,6 +23,18 @@ The responsive hero, curated 55-section page body, footer, design system, and pr
 ## Preview
 
 Serve the repository through any static web server, then open `template/index.html`.
+
+The following options reuse the master template's existing sections, text, assets, styles, and scripts:
+
+| Option | File | Body sections |
+| --- | --- | --- |
+| Performance Club | [option-01-performance-club.html](template/option-01-performance-club.html) | 13 |
+| Coaching Studio | [option-02-coaching-studio.html](template/option-02-coaching-studio.html) | 12 |
+| Community & Classes | [option-03-community-classes.html](template/option-03-community-classes.html) | 12 |
+| Strength Store | [option-04-strength-store.html](template/option-04-strength-store.html) | 13 |
+| Training & Gear | [option-05-training-and-gear.html](template/option-05-training-and-gear.html) | 14 |
+
+Each option preserves the selected sections' numbering and existing reference controls. The option review targets desktop layouts; mobile and tablet layouts have not been adjusted for these compositions.
 
 ## Technology
 
