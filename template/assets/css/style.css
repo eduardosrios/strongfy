@@ -3533,7 +3533,7 @@ html body .hero :is(#hero-title,#hero-title-test){
 }
 html body .hero :is(#hero-title,#hero-title-test) .hero-title__letter-icon{
   display:inline-block;
-  width:105px!important;
+  width:130px!important;
   max-width:none;
   height:auto;
   object-fit:contain;
