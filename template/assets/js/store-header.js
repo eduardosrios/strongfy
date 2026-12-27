@@ -17,58 +17,32 @@
 
   menu.querySelectorAll('.store-promo__actions').forEach(actions => {
     const buttons = [...actions.querySelectorAll('.store-promo__action')];
-    const defaultButton = actions.querySelector('.store-promo__action--join');
-    if (!defaultButton) return;
-    let activeButton = defaultButton;
-    let hoveredButton = null;
+    const memberButton = buttons.find(button => !button.classList.contains('store-promo__action--join'));
+    const joinButton = actions.querySelector('.store-promo__action--join');
+    if (!memberButton || !joinButton) return;
     let staticFrame = 0;
 
-    function setHighlight(button, animate = true) {
-      const bounds = actions.getBoundingClientRect();
-      if (!bounds.width) return;
-      const target = button.getBoundingClientRect();
-      actions.classList.toggle('is-action-highlight-static', !animate);
-      actions.style.setProperty('--promo-highlight-x', `${target.left - bounds.left}px`);
-      actions.style.setProperty('--promo-highlight-width', `${target.width}px`);
-      actions.classList.add('has-action-highlight');
-      buttons.forEach(item => item.classList.toggle('is-action-highlight-active', item === button));
-      activeButton = button;
-      if (!animate) {
-        cancelAnimationFrame(staticFrame);
-        staticFrame = requestAnimationFrame(() => {
-          staticFrame = requestAnimationFrame(() => actions.classList.remove('is-action-highlight-static'));
-        });
-      }
+    function measureButtons() {
+      if (!actions.getBoundingClientRect().width) return;
+      const memberWidth = actions.querySelector('.store-promo__action:not(.store-promo__action--join)').getBoundingClientRect().width;
+      const joinWidth = actions.querySelector('.store-promo__action--join').getBoundingClientRect().width;
+      actions.classList.add('is-action-highlight-static');
+      actions.style.setProperty('--promo-member-width', `${memberWidth}px`);
+      actions.style.setProperty('--promo-join-width', `${joinWidth}px`);
+      cancelAnimationFrame(staticFrame);
+      staticFrame = requestAnimationFrame(() => {
+        staticFrame = requestAnimationFrame(() => actions.classList.remove('is-action-highlight-static'));
+      });
     }
 
-    function restoreHighlight() {
-      const focusedButton = buttons.find(button => button === document.activeElement);
-      setHighlight(hoveredButton || focusedButton || defaultButton);
-    }
-
-    buttons.forEach(button => {
-      function activateFromPointer(event) {
-        if (event.pointerType === 'touch') return;
-        hoveredButton = button;
-        if (activeButton !== button) setHighlight(button);
-      }
-      button.addEventListener('pointerenter', activateFromPointer);
-      button.addEventListener('pointermove', activateFromPointer);
-      button.addEventListener('focus', () => setHighlight(button));
-    });
-    actions.addEventListener('pointerleave', () => {
-      hoveredButton = null;
-      restoreHighlight();
-    });
-    actions.addEventListener('focusout', () => queueMicrotask(restoreHighlight));
-
-    setHighlight(buttons.find(button => button.matches(':hover, :focus-visible')) || defaultButton, false);
+    measureButtons();
+    if (document.fonts) document.fonts.ready.then(measureButtons);
     if ('ResizeObserver' in window) {
-      const observer = new ResizeObserver(() => setHighlight(activeButton, false));
+      const observer = new ResizeObserver(measureButtons);
       observer.observe(actions);
       buttons.forEach(button => observer.observe(button));
     } else {
-      window.addEventListener('resize', () => setHighlight(activeButton, false), { passive: true });
+      window.addEventListener('resize', measureButtons, { passive: true });
     }
   });
 

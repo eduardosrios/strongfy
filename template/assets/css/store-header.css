@@ -295,7 +295,7 @@
     min-height: 60px;
     padding: 0 24px;
     border: 0;
-    background: #fff;
+    background: transparent;
     color: #050505;
     font-size: 16px;
     font-weight: 500;
@@ -304,39 +304,44 @@
   }
 
   .store-promo__actions .store-promo__action--join {
-    background: #050505;
     color: #fff;
   }
 
-  .store-promo__actions .store-promo__action:is(:hover, :focus-visible) {
-    background: #050505;
-    color: #fff;
-  }
-
-  .store-promo__actions .store-promo__action--join:is(:hover, :focus-visible) {
-    background: #fff;
-    color: #050505;
-  }
-
-  .store-promo__actions.has-action-highlight .store-promo__highlight {
+  .store-promo__actions .store-promo__highlight {
     display: block;
     position: absolute;
     z-index: 0;
     inset: 0 auto 0 0;
-    width: var(--promo-highlight-width);
+    width: var(--promo-join-width, 50%);
     background: #050505;
     pointer-events: none;
-    transform: translate3d(var(--promo-highlight-x), 0, 0);
+    transform: translate3d(var(--promo-member-width, 100%), 0, 0);
     transition: transform .42s cubic-bezier(.22, 1, .36, 1), width .3s cubic-bezier(.22, 1, .36, 1);
   }
 
-  .store-promo__actions.has-action-highlight .store-promo__action {
-    background: transparent;
-    color: #050505;
-    transition: color .18s;
+  .store-promo__actions:has(.store-promo__action:not(.store-promo__action--join):is(:hover, :focus)) .store-promo__highlight {
+    width: var(--promo-member-width, 50%);
+    transform: translate3d(0, 0, 0);
   }
 
-  .store-promo__actions.has-action-highlight .is-action-highlight-active {
+  .store-promo__actions:has(.store-promo__action:not(.store-promo__action--join):is(:hover, :focus)) .store-promo__action:not(.store-promo__action--join) {
+    color: #fff;
+  }
+
+  .store-promo__actions:has(.store-promo__action:not(.store-promo__action--join):is(:hover, :focus)) .store-promo__action--join {
+    color: #050505;
+  }
+
+  .store-promo__actions:has(.store-promo__action--join:hover) .store-promo__highlight {
+    width: var(--promo-join-width, 50%);
+    transform: translate3d(var(--promo-member-width, 100%), 0, 0);
+  }
+
+  .store-promo__actions:has(.store-promo__action--join:hover) .store-promo__action:not(.store-promo__action--join) {
+    color: #050505;
+  }
+
+  .store-promo__actions:has(.store-promo__action--join:hover) .store-promo__action--join {
     color: #fff;
   }
 
@@ -345,9 +350,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .store-promo__actions.has-action-highlight .store-promo__highlight,
-    .store-promo__actions.has-action-highlight .store-promo__action {
-      transition: none;
+    .store-promo__actions .store-promo__highlight {
+      transition-duration: .08s;
     }
   }
 
