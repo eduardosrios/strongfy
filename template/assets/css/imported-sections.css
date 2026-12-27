@@ -972,6 +972,11 @@ button{min-width: 60px !important;}
 :is(.editorial-testimonial-195__quote-mark):where(.groom-import, .groom-import *)::before, :is(.editorial-testimonial-195__quote-mark):where(.groom-import, .groom-import *)::after{content: ""; position: absolute; top: 50%; width: 2px; height: 22px; border-radius: 3px; background: rgb(17, 17, 17); transform: translate(-50%, -50%) rotate(30deg);}
 :is(.editorial-testimonial-195__quote-mark):where(.groom-import, .groom-import *)::before{left: calc(50% - 5px);}
 :is(.editorial-testimonial-195__quote-mark):where(.groom-import, .groom-import *)::after{left: calc(50% + 5px);}
+@media (min-width: 992px){
+  #section-195z .editorial-testimonial-195__quote-mark{height: 0; font-size: inherit !important; vertical-align: baseline;}
+  #section-195z .editorial-testimonial-195__quote-mark::before,
+  #section-195z .editorial-testimonial-195__quote-mark::after{top: -.35em;}
+}
 :is(.editorial-testimonial-195__center blockquote):where(.groom-import, .groom-import *){max-width: 47rem; margin: 0px; text-align: left; font-family:var(--font-display); font-size: clamp(2rem, 2.6vw, 2.75rem); font-weight: 400; letter-spacing: -0.06em; line-height: 1.02;}
 @media (max-width: 850px){
 :is(.editorial-testimonial-195):where(.groom-import, .groom-import *){padding: 3rem 1rem;}
