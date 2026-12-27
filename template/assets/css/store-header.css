@@ -79,7 +79,7 @@
 .store-menu__links {
   display: flex;
   align-items: center;
-  font-weight: 700;
+  font-weight: 500;
   white-space: nowrap;
 }
 .store-menu__links > * + * { position: relative; }
@@ -129,7 +129,7 @@
   border-radius: 2px;
   background: #111111;
   color: #FFFFFF;
-  font-size: 16px !important;
+  font-size: 14px !important;
   font-weight: 600;
   letter-spacing: .1em;
   line-height: 1 !important;
@@ -213,7 +213,7 @@
   font-size: 16px;
   font-weight: 600;
 }
-.store-menu__links .store-menu__panel { white-space: normal; }
+.store-menu__links .store-menu__panel { white-space: normal; font-weight: 500; }
 .store-menu__links details:first-child .store-menu__panel { inset-inline: 0 auto; }
 .store-menu__search .store-menu__panel { width: max(100%, 220px); }
 .store-menu__panel :is(a, p) { display: block; padding: 6px 8px; }
