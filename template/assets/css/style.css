@@ -3523,7 +3523,7 @@ html body .hero .hero__copy .hero-title{
 html body .hero .hero__copy .hero-title--strongfy{
   font-weight:500!important;
 }
-html body .hero :is(#hero-title,#hero-title-test){
+html body .hero #hero-title{
   position:relative;
   left:50%;
   width:max-content;
@@ -3531,7 +3531,7 @@ html body .hero :is(#hero-title,#hero-title-test){
   transform:translateX(-50%) scaleY(.914);
   transform-origin:center top;
 }
-html body .hero :is(#hero-title,#hero-title-test) .hero-title__letter-icon{
+html body .hero #hero-title .hero-title__letter-icon{
   display:inline-block;
   width:130px!important;
   max-width:none;
@@ -3574,13 +3574,8 @@ html body .hero .hero-title .hero-title__accent{
   padding-bottom:0;
   border-bottom:0;
 }
-.hero-title-options + .hero-feature-cards,
-.hero-intro-test + .hero-feature-cards{
+.hero-title-options + .hero-feature-cards{
   margin-top:90px;
-}
-.hero-intro-test{display:none}
-@media (min-width:992px){
-  .hero-intro-test{display:block;margin-top:90px}
 }
 .hero-feature-cards{
   --hero-feature-card-width:260px;
