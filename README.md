@@ -12,7 +12,7 @@ The master template contains 33 body sections, two hero alternatives, a store he
 
 - Master layout with 33 numbered body sections and review controls
 - Five standalone page options with 12–14 body sections, one hero, and a footer each
-- Store header with rotating offers, membership actions, and a visible Strongfy wordmark
+- Store header with rotating offers, membership actions, staff navigation, and a visible Strongfy wordmark
 - Program, class, membership, schedule, coach, journal, and conversion content
 - Interactive program selector, billing toggle, class filters, schedule reservations, accordion, carousel, and trial form
 - Scroll progress, section reveals, animated metrics, active navigation, rotating hero guidance, and contextual trial CTA
