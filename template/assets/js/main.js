@@ -688,14 +688,17 @@
       const photo = document.createElement("div");
       const shade = document.createElement("div");
       const tint = document.createElement("div");
+      const wash = document.createElement("div");
       highlight.className = "hero-feature-highlight";
       highlight.setAttribute("aria-hidden", "true");
       photo.className = "hero-feature-highlight__photo";
       shade.className = "hero-feature-highlight__shade";
       tint.className = "hero-feature-highlight__tint";
+      wash.className = "hero-feature-highlight__wash";
       highlight.appendChild(photo);
-      highlight.appendChild(shade);
       highlight.appendChild(tint);
+      highlight.appendChild(wash);
+      highlight.appendChild(shade);
       grid.appendChild(highlight);
       let activeTarget = firstCard;
       let staticFrame = 0;
