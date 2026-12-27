@@ -252,6 +252,10 @@
 }
 
 @media (min-width: 992px) {
+  #strongfy-store-header:has(> .store-promo--with-actions) {
+    --store-content-inset: 18px;
+  }
+
   .store-menu .store-promo--with-actions {
     grid-template-columns: minmax(0, 1fr) auto;
     border: 1px solid #050505;
