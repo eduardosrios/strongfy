@@ -3652,17 +3652,18 @@ html body .hero .hero-title .hero-title__accent{
     background-size:cover;
     background-position:center;
     background-repeat:no-repeat;
+    filter:contrast(1.5) brightness(0.85) saturate(1)!important;
   }
   .hero-feature-highlight__shade{
     background:rgba(0,0,0,.85);
     clip-path:polygon(0 0,80% 0,46% 41%,76% 41%,30% 100%,0 100%);
   }
   .hero-feature-highlight__tint{
-    background:rgba(0,0,0,.12);
+    background:rgba(0,0,0,.25);
     clip-path:polygon(80% 0,100% 0,100% 100%,30% 100%,76% 41%,46% 41%);
   }
   .hero-feature-highlight__wash{
-    background:rgba(255,255,255,.15);
+    background:rgba(255,255,255,.13);
   }
 }
 @media (min-width:992px) and (max-width:1199.98px){
