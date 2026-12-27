@@ -774,14 +774,13 @@
   function bindHeroBoltSlider() {
     document.querySelectorAll("[data-bolt-slider]").forEach(function (slider) {
       const slides = [...slider.querySelectorAll(".hero-title__bolt-slide")];
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       let readySlides = [];
       let currentIndex = 0;
       let timer = 0;
       let inViewport = !("IntersectionObserver" in window);
 
       function syncPlayback() {
-        if (document.hidden || reducedMotion.matches || !inViewport || readySlides.length < 2) {
+        if (document.hidden || !inViewport || readySlides.length < 2) {
           window.clearInterval(timer);
           timer = 0;
           return;
@@ -798,10 +797,9 @@
         new IntersectionObserver(function (entries) {
           inViewport = entries[0].isIntersecting;
           syncPlayback();
-        }).observe(slider.closest(".hero-title__letter-icon") || slider);
+        }).observe(slider.closest(".hero") || slider);
       }
       document.addEventListener("visibilitychange", syncPlayback);
-      reducedMotion.addEventListener("change", syncPlayback);
 
       Promise.all(slides.map(async function (slide) {
         const source = slide.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
