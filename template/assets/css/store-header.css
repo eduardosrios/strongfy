@@ -255,6 +255,10 @@
 }
 
 @media (min-width: 992px) {
+  #strongfy-store-header {
+    padding: 12px;
+  }
+
   #strongfy-store-header:has(> .store-promo--with-actions) {
     --store-content-inset: 18px;
   }
