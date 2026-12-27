@@ -3549,6 +3549,13 @@ html body .hero #hero-title svg.hero-title__letter-icon{
   margin-right:var(--hero-bolt-margin-right);
   transform:translateX(var(--hero-bolt-offset-x)) scaleY(1.0940919);
 }
+.hero-title__bolt-photo{
+  width:100%;
+  height:100%;
+  background-size:cover;
+  background-position:center top;
+  background-repeat:no-repeat;
+}
 html body .hero .hero-title .hero-title__accent{
   color:inherit;
   font-family:var(--font-display)!important;
