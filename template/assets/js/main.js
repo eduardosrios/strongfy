@@ -687,12 +687,15 @@
       const highlight = document.createElement("div");
       const photo = document.createElement("div");
       const shade = document.createElement("div");
+      const tint = document.createElement("div");
       highlight.className = "hero-feature-highlight";
       highlight.setAttribute("aria-hidden", "true");
       photo.className = "hero-feature-highlight__photo";
       shade.className = "hero-feature-highlight__shade";
+      tint.className = "hero-feature-highlight__tint";
       highlight.appendChild(photo);
       highlight.appendChild(shade);
+      highlight.appendChild(tint);
       grid.appendChild(highlight);
       let activeTarget = firstCard;
       let staticFrame = 0;

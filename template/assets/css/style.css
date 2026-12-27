@@ -3636,10 +3636,12 @@ html body .hero .hero-title .hero-title__accent{
 .hero-feature-cards.is-highlight-static > .hero-feature-highlight{transition:none}
 .hero-feature-highlight.is-solid > *{display:none}
 .hero-feature-highlight__photo,
-.hero-feature-highlight__shade{display:none}
+.hero-feature-highlight__shade,
+.hero-feature-highlight__tint{display:none}
 @media (min-width:992px){
   .hero-feature-highlight__photo,
-  .hero-feature-highlight__shade{
+  .hero-feature-highlight__shade,
+  .hero-feature-highlight__tint{
     display:block;
     position:absolute;
     inset:0;
@@ -3650,7 +3652,12 @@ html body .hero .hero-title .hero-title__accent{
     background-repeat:no-repeat;
   }
   .hero-feature-highlight__shade{
-    background:linear-gradient(to bottom right,rgba(0,0,0,.85) 50%,rgba(0,0,0,.12) 50%);
+    background:rgba(0,0,0,.85);
+    clip-path:polygon(0 0,80% 0,46% 41%,76% 41%,30% 100%,0 100%);
+  }
+  .hero-feature-highlight__tint{
+    background:rgba(0,0,0,.12);
+    clip-path:polygon(80% 0,100% 0,100% 100%,30% 100%,76% 41%,46% 41%);
   }
 }
 @media (min-width:992px) and (max-width:1199.98px){
