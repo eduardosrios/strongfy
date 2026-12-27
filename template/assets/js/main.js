@@ -771,6 +771,59 @@
     });
   }
 
+  function bindHeroBoltSlider() {
+    document.querySelectorAll("[data-bolt-slider]").forEach(function (slider) {
+      const slides = [...slider.querySelectorAll(".hero-title__bolt-slide")];
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let readySlides = [];
+      let currentIndex = 0;
+      let timer = 0;
+      let inViewport = !("IntersectionObserver" in window);
+
+      function syncPlayback() {
+        if (document.hidden || reducedMotion.matches || !inViewport || readySlides.length < 2) {
+          window.clearInterval(timer);
+          timer = 0;
+          return;
+        }
+        if (timer) return;
+        timer = window.setInterval(function () {
+          readySlides[currentIndex].classList.remove("is-active");
+          currentIndex = (currentIndex + 1) % readySlides.length;
+          readySlides[currentIndex].classList.add("is-active");
+        }, 1000);
+      }
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          inViewport = entries[0].isIntersecting;
+          syncPlayback();
+        }).observe(slider.closest(".hero-title__letter-icon") || slider);
+      }
+      document.addEventListener("visibilitychange", syncPlayback);
+      reducedMotion.addEventListener("change", syncPlayback);
+
+      Promise.all(slides.map(async function (slide) {
+        const source = slide.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+        if (!source) return null;
+        try {
+          const image = new Image();
+          image.src = source;
+          await image.decode();
+          return slide;
+        } catch (_) {
+          return null;
+        }
+      })).then(function (loaded) {
+        readySlides = loaded.filter(Boolean);
+        if (!readySlides.length) return;
+        slides.forEach(function (slide) { slide.classList.toggle("is-active", slide === readySlides[0]); });
+        slider.dataset.boltReady = "true";
+        syncPlayback();
+      });
+    });
+  }
+
   function fitHeroTitles() {
     const titles = [...document.querySelectorAll(".hero-title")];
     const copy = titles[0]?.closest(".hero__copy");
@@ -1206,6 +1259,7 @@
   bindHeroFeatureCardToggles();
   bindHeroFeatureCardHighlights();
   bindHeroVideoGallery();
+  bindHeroBoltSlider();
   fitHeroTitles();
   $("[data-day='mon']").trigger("click");
 })(jQuery);
