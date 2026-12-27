@@ -684,6 +684,15 @@
     document.querySelectorAll(".hero-feature-cards").forEach(function (grid) {
       const targets = [...grid.querySelectorAll(".hero-feature-card, .hero-feature-more")];
       const firstCard = grid.querySelector(".hero-feature-card");
+      const highlight = document.createElement("div");
+      const photo = document.createElement("div");
+      highlight.className = "hero-feature-highlight";
+      highlight.setAttribute("aria-hidden", "true");
+      photo.className = "hero-feature-highlight__photo";
+      photo.style.backgroundImage = "url('assets/images/body/training-floor.webp')";
+      photo.style.boxShadow = "2000px 0 0 inset rgba(0,0,0,0.12)";
+      highlight.appendChild(photo);
+      grid.appendChild(highlight);
       let activeTarget = firstCard;
       let staticFrame = 0;
 

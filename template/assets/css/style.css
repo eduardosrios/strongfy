@@ -3618,8 +3618,7 @@ html body .hero .hero-title .hero-title__accent{
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:0;
 }
-.hero-feature-cards::before{
-  content:"";
+.hero-feature-highlight{
   position:absolute;
   z-index:0;
   top:0;
@@ -3633,8 +3632,20 @@ html body .hero .hero-title .hero-title__accent{
   transition:transform .42s cubic-bezier(.22,1,.36,1),width .3s cubic-bezier(.22,1,.36,1),height .3s cubic-bezier(.22,1,.36,1);
   will-change:transform,width,height;
 }
-.hero-feature-cards.has-feature-highlight::before{opacity:1}
-.hero-feature-cards.is-highlight-static::before{transition:none}
+.hero-feature-cards.has-feature-highlight > .hero-feature-highlight{opacity:1}
+.hero-feature-cards.is-highlight-static > .hero-feature-highlight{transition:none}
+.hero-feature-highlight__photo{display:none}
+@media (min-width:992px){
+  .hero-feature-highlight__photo{
+    display:block;
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    clip-path:polygon(100% 0,100% 100%,0 100%);
+  }
+}
 @media (min-width:992px) and (max-width:1199.98px){
   .hero-feature-cards:not(.is-expanded){
     width:100%;
