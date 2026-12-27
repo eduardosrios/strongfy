@@ -3720,6 +3720,10 @@ html body .hero .hero-title .hero-title__accent{
 }
 .hero-video-cta__icon svg{display:block;width:44px;height:44px;fill:currentColor}
 html body .hero .hero-video-cta__label{display:flex;min-height:64px;align-items:center;margin:0;font-family:var(--font-display)!important;font-size:20px!important;font-weight:400!important;letter-spacing:-.035em;line-height:1.08}
+@media (min-width:992px){
+  .hero-feature-card h3,
+  html body .hero .hero-video-cta__label{line-height:1.4}
+}
 .hero-video-cta:is(:hover,:focus-visible) .hero-video-cta__icon{transform:translate(3px,-3px) scale(1.08)}
 .hero-feature-more{
   position:relative;
