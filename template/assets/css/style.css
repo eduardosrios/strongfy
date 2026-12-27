@@ -3638,12 +3638,14 @@ html body .hero .hero-title .hero-title__accent{
 .hero-feature-highlight__photo,
 .hero-feature-highlight__shade,
 .hero-feature-highlight__tint,
-.hero-feature-highlight__wash{display:none}
+.hero-feature-highlight__wash,
+.hero-feature-highlight__outline{display:none}
 @media (min-width:992px){
   .hero-feature-highlight__photo,
   .hero-feature-highlight__shade,
   .hero-feature-highlight__tint,
-  .hero-feature-highlight__wash{
+  .hero-feature-highlight__wash,
+  .hero-feature-highlight__outline{
     display:block;
     position:absolute;
     inset:0;
@@ -3664,6 +3666,17 @@ html body .hero .hero-title .hero-title__accent{
   }
   .hero-feature-highlight__wash{
     background:rgba(255,255,255,.13);
+  }
+  .hero-feature-highlight__outline{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+  }
+  .hero-feature-highlight__outline path{
+    fill:none;
+    stroke:rgba(255,255,255,.05);
+    stroke-width:1px;
+    stroke-linejoin:miter;
   }
 }
 @media (min-width:992px) and (max-width:1199.98px){
