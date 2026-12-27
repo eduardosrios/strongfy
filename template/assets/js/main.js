@@ -689,7 +689,6 @@
       highlight.className = "hero-feature-highlight";
       highlight.setAttribute("aria-hidden", "true");
       photo.className = "hero-feature-highlight__photo";
-      photo.style.backgroundImage = "url('assets/images/body/training-floor.webp')";
       photo.style.boxShadow = "2000px 0 0 inset rgba(0,0,0,0.12)";
       highlight.appendChild(photo);
       grid.appendChild(highlight);
@@ -707,6 +706,8 @@
           return;
         }
 
+        const imageSource = nextTarget.dataset.featureImage || "assets/images/body/training-floor.webp";
+        photo.style.backgroundImage = 'url("' + imageSource + '")';
         grid.classList.toggle("is-highlight-static", !animate);
         grid.style.setProperty("--hero-feature-highlight-x", nextTarget.offsetLeft + "px");
         grid.style.setProperty("--hero-feature-highlight-y", nextTarget.offsetTop + "px");
@@ -731,6 +732,10 @@
       }
 
       targets.forEach(function (target) {
+        if (target.dataset.featureImage) {
+          const image = new Image();
+          image.src = target.dataset.featureImage;
+        }
         target.addEventListener("pointerenter", function () {
           if (target !== activeTarget && isVisible(target)) {
             setHighlight(target, true);
