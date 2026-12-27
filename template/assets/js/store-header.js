@@ -47,11 +47,13 @@
     }
 
     buttons.forEach(button => {
-      button.addEventListener('pointerenter', event => {
+      function activateFromPointer(event) {
         if (event.pointerType === 'touch') return;
         hoveredButton = button;
-        setHighlight(button);
-      });
+        if (activeButton !== button) setHighlight(button);
+      }
+      button.addEventListener('pointerenter', activateFromPointer);
+      button.addEventListener('pointermove', activateFromPointer);
       button.addEventListener('focus', () => setHighlight(button));
     });
     actions.addEventListener('pointerleave', () => {
@@ -60,7 +62,7 @@
     });
     actions.addEventListener('focusout', () => queueMicrotask(restoreHighlight));
 
-    setHighlight(defaultButton, false);
+    setHighlight(buttons.find(button => button.matches(':hover, :focus-visible')) || defaultButton, false);
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(() => setHighlight(activeButton, false));
       observer.observe(actions);
