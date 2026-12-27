@@ -3634,15 +3634,22 @@ html body .hero .hero-title .hero-title__accent{
 }
 .hero-feature-cards.has-feature-highlight > .hero-feature-highlight{opacity:1}
 .hero-feature-cards.is-highlight-static > .hero-feature-highlight{transition:none}
-.hero-feature-highlight__photo{display:none}
+.hero-feature-highlight__photo,
+.hero-feature-highlight__shade{display:none}
 @media (min-width:992px){
-  .hero-feature-highlight__photo{
+  .hero-feature-highlight__photo,
+  .hero-feature-highlight__shade{
     display:block;
     position:absolute;
     inset:0;
+  }
+  .hero-feature-highlight__photo{
     background-size:cover;
     background-position:center;
     background-repeat:no-repeat;
+  }
+  .hero-feature-highlight__shade{
+    background:linear-gradient(to bottom right,rgba(0,0,0,.85) 50%,rgba(0,0,0,.12) 50%);
   }
 }
 @media (min-width:992px) and (max-width:1199.98px){
