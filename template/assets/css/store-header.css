@@ -1,6 +1,7 @@
 /* Barber header layout and animation, adapted for Strongfy. */
 .store-menu {
   --lineup-menu-height: 60px;
+  --store-content-inset: 12px;
   --lineup-menu-link-padding: clamp(5px, calc(2.2vw - 18px), 19px);
   position: relative;
   z-index: 4;
@@ -20,7 +21,7 @@
   flex: 1 1 auto;
   align-items: center;
   gap: clamp(4px, .55vw, 12px);
-  padding-inline: 12px var(--bs-gutter-x);
+  padding-inline: var(--store-content-inset) var(--bs-gutter-x);
 }
 .store-menu__primary,
 .store-menu__search,
@@ -262,7 +263,7 @@
 
   .store-promo--with-actions .store-promo__notice {
     justify-items: start;
-    padding-inline: clamp(20px, 2vw, 32px);
+    padding-inline: var(--store-content-inset);
     text-align: left;
     text-wrap: nowrap;
   }
