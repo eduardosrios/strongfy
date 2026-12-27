@@ -3524,6 +3524,9 @@ html body .hero .hero__copy .hero-title--strongfy{
   font-weight:500!important;
 }
 html body .hero #hero-title{
+  --hero-bolt-margin-left:0px;
+  --hero-bolt-margin-right:0px;
+  --hero-bolt-offset-x:-3px;
   position:relative;
   left:50%;
   width:max-content;
@@ -3540,8 +3543,13 @@ html body .hero #hero-title .hero-title__letter-icon{
   transform:scaleY(1.0940919);
   transform-origin:center;
 }
+html body .hero #hero-title svg.hero-title__letter-icon{
+  margin-left:var(--hero-bolt-margin-left);
+  margin-right:var(--hero-bolt-margin-right);
+  transform:translateX(var(--hero-bolt-offset-x)) scaleY(1.0940919);
+}
 @media (min-width:992px){
-  html body .hero #hero-title svg.hero-title__letter-icon{transform:scaleY(1.2253829)}
+  html body .hero #hero-title svg.hero-title__letter-icon{transform:translateX(var(--hero-bolt-offset-x)) scaleY(1.2253829)}
 }
 html body .hero .hero-title .hero-title__accent{
   color:inherit;
