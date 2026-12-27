@@ -275,6 +275,8 @@
   .store-promo__actions {
     display: flex;
     align-self: stretch;
+    position: relative;
+    isolation: isolate;
   }
 
   .store-promo__actions .store-promo__action {
@@ -305,6 +307,39 @@
   .store-promo__actions .store-promo__action--join:is(:hover, :focus-visible) {
     background: #fff;
     color: #050505;
+  }
+
+  .store-promo__actions.has-action-highlight::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto 0 0;
+    width: var(--promo-highlight-width);
+    background: #050505;
+    pointer-events: none;
+    transform: translate3d(var(--promo-highlight-x), 0, 0);
+    transition: transform .42s cubic-bezier(.22, 1, .36, 1), width .3s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .store-promo__actions.has-action-highlight .store-promo__action {
+    background: transparent;
+    color: #050505;
+    transition: color .18s;
+  }
+
+  .store-promo__actions.has-action-highlight .is-action-highlight-active {
+    color: #fff;
+  }
+
+  .store-promo__actions.is-action-highlight-static::before {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .store-promo__actions.has-action-highlight::before,
+    .store-promo__actions.has-action-highlight .store-promo__action {
+      transition: none;
+    }
   }
 
   .hero-nav__actions.hero-nav__actions--in-promo {

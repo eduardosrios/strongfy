@@ -15,6 +15,61 @@
   const saved = new Set();
   const catalog = new Map();
 
+  menu.querySelectorAll('.store-promo__actions').forEach(actions => {
+    const buttons = [...actions.querySelectorAll('.store-promo__action')];
+    const defaultButton = actions.querySelector('.store-promo__action--join');
+    if (!defaultButton) return;
+    let activeButton = defaultButton;
+    let hoveredButton = null;
+    let staticFrame = 0;
+
+    function setHighlight(button, animate = true) {
+      const bounds = actions.getBoundingClientRect();
+      if (!bounds.width) return;
+      const target = button.getBoundingClientRect();
+      actions.classList.toggle('is-action-highlight-static', !animate);
+      actions.style.setProperty('--promo-highlight-x', `${target.left - bounds.left}px`);
+      actions.style.setProperty('--promo-highlight-width', `${target.width}px`);
+      actions.classList.add('has-action-highlight');
+      buttons.forEach(item => item.classList.toggle('is-action-highlight-active', item === button));
+      activeButton = button;
+      if (!animate) {
+        cancelAnimationFrame(staticFrame);
+        staticFrame = requestAnimationFrame(() => {
+          staticFrame = requestAnimationFrame(() => actions.classList.remove('is-action-highlight-static'));
+        });
+      }
+    }
+
+    function restoreHighlight() {
+      const focusedButton = buttons.find(button => button === document.activeElement);
+      setHighlight(hoveredButton || focusedButton || defaultButton);
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch') return;
+        hoveredButton = button;
+        setHighlight(button);
+      });
+      button.addEventListener('focus', () => setHighlight(button));
+    });
+    actions.addEventListener('pointerleave', () => {
+      hoveredButton = null;
+      restoreHighlight();
+    });
+    actions.addEventListener('focusout', () => queueMicrotask(restoreHighlight));
+
+    setHighlight(defaultButton, false);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(() => setHighlight(activeButton, false));
+      observer.observe(actions);
+      buttons.forEach(button => observer.observe(button));
+    } else {
+      window.addEventListener('resize', () => setHighlight(activeButton, false), { passive: true });
+    }
+  });
+
   document.querySelectorAll('.strongfy-z-section [data-square-product-add]').forEach(button => {
     const article = button.closest('article');
     const heading = article.querySelector('h2');
