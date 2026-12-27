@@ -3619,6 +3619,11 @@ html body .hero .hero-title .hero-title__accent{
   gap:0;
 }
 .hero-feature-highlight{
+  /* Scale the Stronger bolt's right edge uniformly from its 112-unit height. */
+  --hero-feature-bolt-notch-x:calc(80% - var(--hero-feature-highlight-height) * 27.6 / 112);
+  --hero-feature-bolt-point-x:calc(80% - var(--hero-feature-highlight-height) * 3.6 / 112);
+  --hero-feature-bolt-bottom-x:calc(80% - var(--hero-feature-highlight-height) * 47.6 / 112);
+  --hero-feature-bolt-notch-y:calc(100% * 46 / 112);
   position:absolute;
   z-index:0;
   top:0;
@@ -3653,11 +3658,11 @@ html body .hero .hero-title .hero-title__accent{
   }
   .hero-feature-highlight__shade{
     background:rgba(0,0,0,.85);
-    clip-path:polygon(0 0,80% 0,46% 41%,76% 41%,30% 100%,0 100%);
+    clip-path:polygon(0 0,80% 0,var(--hero-feature-bolt-notch-x) var(--hero-feature-bolt-notch-y),var(--hero-feature-bolt-point-x) var(--hero-feature-bolt-notch-y),var(--hero-feature-bolt-bottom-x) 100%,0 100%);
   }
   .hero-feature-highlight__tint{
     background:rgba(0,0,0,.12);
-    clip-path:polygon(80% 0,100% 0,100% 100%,30% 100%,76% 41%,46% 41%);
+    clip-path:polygon(80% 0,100% 0,100% 100%,var(--hero-feature-bolt-bottom-x) 100%,var(--hero-feature-bolt-point-x) var(--hero-feature-bolt-notch-y),var(--hero-feature-bolt-notch-x) var(--hero-feature-bolt-notch-y));
   }
 }
 @media (min-width:992px) and (max-width:1199.98px){
