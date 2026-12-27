@@ -287,7 +287,7 @@
     background: #fff;
     color: #050505;
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 500;
     white-space: nowrap;
     transition: background-color .18s, color .18s;
   }
