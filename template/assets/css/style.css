@@ -3643,7 +3643,6 @@ html body .hero .hero-title .hero-title__accent{
     background-size:cover;
     background-position:center;
     background-repeat:no-repeat;
-    clip-path:polygon(100% 0,100% 100%,0 100%);
   }
 }
 @media (min-width:992px) and (max-width:1199.98px){

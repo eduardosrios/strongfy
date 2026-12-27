@@ -689,7 +689,6 @@
       highlight.className = "hero-feature-highlight";
       highlight.setAttribute("aria-hidden", "true");
       photo.className = "hero-feature-highlight__photo";
-      photo.style.boxShadow = "2000px 0 0 inset rgba(0,0,0,0.12)";
       highlight.appendChild(photo);
       grid.appendChild(highlight);
       let activeTarget = firstCard;
@@ -707,7 +706,7 @@
         }
 
         const imageSource = nextTarget.dataset.featureImage || "assets/images/body/training-floor.webp";
-        photo.style.backgroundImage = 'url("' + imageSource + '")';
+        photo.style.backgroundImage = 'linear-gradient(to bottom right,rgba(0,0,0,0.85) 50%,rgba(0,0,0,0.12) 50%),url("' + imageSource + '")';
         grid.classList.toggle("is-highlight-static", !animate);
         grid.style.setProperty("--hero-feature-highlight-x", nextTarget.offsetLeft + "px");
         grid.style.setProperty("--hero-feature-highlight-y", nextTarget.offsetTop + "px");
