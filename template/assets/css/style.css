@@ -3540,6 +3540,9 @@ html body .hero #hero-title .hero-title__letter-icon{
   transform:scaleY(1.0940919);
   transform-origin:center;
 }
+@media (min-width:992px){
+  html body .hero #hero-title svg.hero-title__letter-icon{transform:scaleY(1.2253829)}
+}
 html body .hero .hero-title .hero-title__accent{
   color:inherit;
   font-family:var(--font-display)!important;
