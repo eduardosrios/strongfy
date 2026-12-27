@@ -3634,6 +3634,7 @@ html body .hero .hero-title .hero-title__accent{
 }
 .hero-feature-cards.has-feature-highlight > .hero-feature-highlight{opacity:1}
 .hero-feature-cards.is-highlight-static > .hero-feature-highlight{transition:none}
+.hero-feature-highlight.is-solid > *{display:none}
 .hero-feature-highlight__photo,
 .hero-feature-highlight__shade{display:none}
 @media (min-width:992px){

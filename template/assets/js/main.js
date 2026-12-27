@@ -709,7 +709,9 @@
         }
 
         const imageSource = nextTarget.dataset.featureImage || "assets/images/body/training-floor.webp";
-        photo.style.backgroundImage = 'url("' + imageSource + '")';
+        const isMoreButton = nextTarget.matches(".hero-feature-more");
+        highlight.classList.toggle("is-solid", isMoreButton);
+        photo.style.backgroundImage = isMoreButton ? "none" : 'url("' + imageSource + '")';
         grid.classList.toggle("is-highlight-static", !animate);
         grid.style.setProperty("--hero-feature-highlight-x", nextTarget.offsetLeft + "px");
         grid.style.setProperty("--hero-feature-highlight-y", nextTarget.offsetTop + "px");
