@@ -436,7 +436,11 @@
 
 #strongfy-store-header{position:relative;z-index:30;width:100%;margin:0;background:#f1f1f1;color:#111;font-family:var(--font-display);font-size:16px;line-height:1.5;letter-spacing:normal;--bs-gutter-x:24px;--store-badge-shape:polygon(50.00% 1.00%,56.25% 14.55%,66.76% 3.96%,68.00% 18.82%,81.50% 12.46%,77.58% 26.86%,92.44% 25.50%,83.83% 37.69%,98.26% 41.49%,86.00% 50.00%,98.26% 58.51%,83.83% 62.31%,92.44% 74.50%,77.58% 73.14%,81.50% 87.54%,68.00% 81.18%,66.76% 96.04%,56.25% 85.45%,50.00% 99.00%,43.75% 85.45%,33.24% 96.04%,32.00% 81.18%,18.50% 87.54%,22.42% 73.14%,7.56% 74.50%,16.17% 62.31%,1.74% 58.51%,14.00% 50.00%,1.74% 41.49%,16.17% 37.69%,7.56% 25.50%,22.42% 26.86%,18.50% 12.46%,32.00% 18.82%,33.24% 3.96%,43.75% 14.55%)}
 #strongfy-store-header :where(p){margin:0;font-size:16px;line-height:1.5}
-#strongfy-store-header .store-menu__brand{font-size:26px;font-weight:800}
+#strongfy-store-header .store-menu__brand {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
 #strongfy-store-header .store-menu__brand img{width:40px;height:40px;object-fit:contain}
 #strongfy-store-header .store-menu__brand-sequence>div{font-size:26px;line-height:1;--lineup-brand-letter-delay:calc(var(--store-letter-index,0) * .6s)}
 #strongfy-store-header .store-menu__brand:is(:hover,:focus-visible) .store-menu__brand-sequence>div{animation-duration:4.8s}
