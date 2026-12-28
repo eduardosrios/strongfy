@@ -349,12 +349,6 @@
     transition: none;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .store-promo__actions .store-promo__highlight {
-      transition-duration: .08s;
-    }
-  }
-
   .hero-nav__actions.hero-nav__actions--in-promo {
     display: none;
   }
