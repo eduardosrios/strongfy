@@ -5564,7 +5564,20 @@ html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__
   html body :is([data-section="08"],[data-section-template="08"]) blockquote{border-left:1px solid #050505;line-height:1.3}
   html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__meta{border-top:1px solid #050505}
   html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__inner:has(> .quote-marquee__avatars--ring){
-    grid-template-columns:220px minmax(0,1fr) 230px;
+    width:calc(100% - 64px);
+    max-width:1300px;
+    padding-inline:0;
+    grid-template-columns:25% minmax(0,1fr) 230px;
+    column-gap:0;
+  }
+  html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__inner:has(> .quote-marquee__avatars--ring) > blockquote{
+    margin-right:46px;
+  }
+  html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__inner:has(> .quote-marquee__avatars--ring) > .quote-marquee__meta{
+    grid-column:3;
+  }
+  html body:has([data-section="98"] .hero-feature-cards.is-expanded) :is([data-section="08"],[data-section-template="08"]) .quote-marquee__inner:has(> .quote-marquee__avatars--ring){
+    grid-template-columns:260px minmax(0,1fr) 230px;
   }
   html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__avatars--ring{
     position:relative;
@@ -5589,6 +5602,12 @@ html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__
   html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__avatar--top-front{
     z-index:1;
     clip-path:inset(0 calc(50% - 1px) 0 0);
+  }
+}
+@media (min-width:1200px){
+  html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__inner:has(> .quote-marquee__avatars--ring){
+    width:calc(100% - 100px);
+    grid-template-columns:260px minmax(0,1fr) 230px;
   }
 }
 @media (max-width:991.98px){
