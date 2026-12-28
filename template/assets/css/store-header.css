@@ -469,7 +469,7 @@
 #strongfy-store-header .store-menu__result>a{flex:1;min-width:0}
 #strongfy-store-header :is(.store-menu__save,.store-menu__remove){display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:1px solid #ddd;background:#fff;color:#111;font-size:18px;cursor:pointer}
 #strongfy-store-header .store-menu__save[aria-pressed=true]{background:#111;color:#fff}
-#strongfy-store-header .store-promo__price-badge-background{background:#f1f1f1}
+#strongfy-store-header .store-promo__price-badge-background{background:#eee}
 #strongfy-store-header .store-promo :where(div,span,li){font-size:16px}
 #strongfy-store-header .store-promo i:not(.store-promo__flash-icon){font-size:15px}
 #strongfy-store-header [hidden]{display:none!important}
