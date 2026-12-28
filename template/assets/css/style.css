@@ -3674,7 +3674,7 @@ html body .hero .hero-title .hero-title__accent{
   }
   .hero-feature-highlight__outline path{
     fill:none;
-    stroke:rgba(255,255,255,.05);
+    stroke:rgba(255,255,255,.08);
     stroke-width:1px;
     stroke-linejoin:miter;
   }
