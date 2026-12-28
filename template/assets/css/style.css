@@ -5570,6 +5570,13 @@ html body [data-section="08"]{border-block:1px solid var(--sf-paper-stroke)}html
     border:6px solid #fff;
     transform:translate(-50%,-50%) rotate(var(--avatar-angle)) translateY(-63px) rotate(calc(-1 * var(--avatar-angle)));
   }
+  html body [data-section="08"] .quote-marquee__avatar--top{
+    clip-path:inset(0 0 0 50%);
+  }
+  html body [data-section="08"] .quote-marquee__avatar--top-front{
+    z-index:1;
+    clip-path:inset(0 50% 0 0);
+  }
 }
 @media (max-width:991.98px){
   .quote-marquee__avatars--ring img:nth-child(n + 4){display:none}
