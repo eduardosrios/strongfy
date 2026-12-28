@@ -5598,6 +5598,12 @@ html body :is([data-section="08"],[data-section-template="08"]){border-block:1px
     border:6px solid #fff;
     transform:translate(-50%,-50%);
   }
+  html body [data-section-template="08"] .quote-marquee__inner:has(> .quote-marquee__avatars--inline){
+    grid-template-columns:220px minmax(0,1fr) 230px;
+  }
+  html body [data-section-template="08"] .quote-marquee__avatars--inline{
+    width:220px;
+  }
 }
 @media (max-width:991.98px){
   .quote-marquee__avatars--ring img:nth-child(n + 4){display:none}
