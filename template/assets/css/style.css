@@ -5571,11 +5571,11 @@ html body [data-section="08"]{border-block:1px solid var(--sf-paper-stroke)}html
     transform:translate(-50%,-50%) rotate(var(--avatar-angle)) translateY(-63px) rotate(calc(-1 * var(--avatar-angle)));
   }
   html body [data-section="08"] .quote-marquee__avatar--top{
-    clip-path:inset(0 0 0 50%);
+    clip-path:inset(0 0 0 calc(50% - 1px));
   }
   html body [data-section="08"] .quote-marquee__avatar--top-front{
     z-index:1;
-    clip-path:inset(0 50% 0 0);
+    clip-path:inset(0 calc(50% - 1px) 0 0);
   }
 }
 @media (max-width:991.98px){
