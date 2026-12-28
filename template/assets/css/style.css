@@ -3634,7 +3634,7 @@ html body .hero .hero-title .hero-title__accent{
 }
 .hero-feature-cards.has-feature-highlight > .hero-feature-highlight{opacity:1}
 .hero-feature-cards.is-highlight-static > .hero-feature-highlight{transition:none}
-.hero-feature-highlight.is-solid > *{display:none}
+.hero-feature-highlight.is-solid > *{visibility:hidden}
 .hero-feature-highlight__photo,
 .hero-feature-highlight__shade,
 .hero-feature-highlight__tint,
@@ -3652,9 +3652,18 @@ html body .hero .hero-title .hero-title__accent{
   }
   .hero-feature-highlight__photo{
     background-size:cover;
-    background-position:center;
+    background-position:right bottom;
     background-repeat:no-repeat;
     filter:contrast(1.5) brightness(0.85) saturate(1)!important;
+    visibility:hidden;
+  }
+  .hero-feature-highlight__photo.is-feature-photo-current,
+  .hero-feature-highlight__photo.is-feature-photo-active{
+    background-position:center center;
+  }
+  .hero-feature-highlight__photo.is-feature-photo-active{
+    visibility:visible;
+    transition:background-position 1000ms ease;
   }
   .hero-feature-highlight__shade{
     background:rgba(0,0,0,.85);

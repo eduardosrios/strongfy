@@ -685,7 +685,7 @@
       const targets = [...grid.querySelectorAll(".hero-feature-card, .hero-feature-more")];
       const firstCard = grid.querySelector(".hero-feature-card");
       const highlight = document.createElement("div");
-      const photo = document.createElement("div");
+      const photos = new Map();
       const shade = document.createElement("div");
       const tint = document.createElement("div");
       const wash = document.createElement("div");
@@ -693,7 +693,16 @@
       const edge = document.createElementNS("http://www.w3.org/2000/svg", "path");
       highlight.className = "hero-feature-highlight";
       highlight.setAttribute("aria-hidden", "true");
-      photo.className = "hero-feature-highlight__photo";
+      targets.forEach(function (target) {
+        if (target.matches(".hero-feature-more")) return;
+        const photo = document.createElement("div");
+        const imageSource = target.dataset.featureImage || "assets/images/body/training-floor.webp";
+        photo.className = "hero-feature-highlight__photo";
+        photo.classList.toggle("is-feature-photo-current", target === firstCard);
+        photo.style.backgroundImage = 'url("' + imageSource + '")';
+        photos.set(target, photo);
+        highlight.appendChild(photo);
+      });
       shade.className = "hero-feature-highlight__shade";
       tint.className = "hero-feature-highlight__tint";
       wash.className = "hero-feature-highlight__wash";
@@ -704,7 +713,6 @@
       edge.setAttribute("d", "M80 0L46 41H76L30 100");
       edge.setAttribute("vector-effect", "non-scaling-stroke");
       outline.appendChild(edge);
-      highlight.appendChild(photo);
       highlight.appendChild(tint);
       highlight.appendChild(wash);
       highlight.appendChild(shade);
@@ -724,10 +732,11 @@
           return;
         }
 
-        const imageSource = nextTarget.dataset.featureImage || "assets/images/body/training-floor.webp";
         const isMoreButton = nextTarget.matches(".hero-feature-more");
         highlight.classList.toggle("is-solid", isMoreButton);
-        photo.style.backgroundImage = isMoreButton ? "none" : 'url("' + imageSource + '")';
+        photos.forEach(function (photo, card) {
+          photo.classList.toggle("is-feature-photo-active", card === nextTarget);
+        });
         grid.classList.toggle("is-highlight-static", !animate);
         grid.style.setProperty("--hero-feature-highlight-x", nextTarget.offsetLeft + "px");
         grid.style.setProperty("--hero-feature-highlight-y", nextTarget.offsetTop + "px");
