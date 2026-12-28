@@ -5551,19 +5551,23 @@ html body [data-section="08"]{border-block:1px solid var(--sf-paper-stroke)}html
 @media (min-width:992px){
   html body [data-section="08"] blockquote{line-height:1.3}
   html body [data-section="08"] .quote-marquee__inner:has(> .quote-marquee__avatars--ring){
-    grid-template-columns:184px minmax(0,1fr) 230px;
+    grid-template-columns:188px minmax(0,1fr) 230px;
   }
   html body [data-section="08"] .quote-marquee__avatars--ring{
     position:relative;
     display:block;
-    width:184px;
-    height:184px;
+    width:188px;
+    height:188px;
   }
   html body [data-section="08"] .quote-marquee__avatars--ring img{
     position:absolute;
+    box-sizing:content-box;
+    width:50px;
+    height:50px;
     top:50%;
     left:50%;
     margin-left:0;
+    border:6px solid #fff;
     transform:translate(-50%,-50%) rotate(var(--avatar-angle)) translateY(-63px) rotate(calc(-1 * var(--avatar-angle)));
   }
 }
