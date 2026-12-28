@@ -3703,8 +3703,7 @@ html body .hero .hero-title .hero-title__accent{
     grid-auto-rows:calc(260px / 1.2);
   }
   .hero-feature-cards:not(.is-expanded) > .hero-feature-card,
-  .hero-feature-cards:not(.is-expanded) > .hero-feature-more,
-  .hero-feature-cards:not(.is-expanded) > .hero-video-cta{height:calc(260px / 1.2);aspect-ratio:auto}
+  .hero-feature-cards:not(.is-expanded) > .hero-feature-more{height:calc(260px / 1.2);aspect-ratio:auto}
 }
 .hero-feature-card{
   position:relative;
@@ -3802,6 +3801,11 @@ html body .hero .hero-title .hero-title__accent{
 .hero-video-cta__icon svg{display:block;width:44px;height:44px;fill:currentColor}
 html body .hero .hero-video-cta__label{display:flex;min-height:64px;align-items:center;margin:0;font-family:var(--font-display)!important;font-size:20px!important;font-weight:400!important;letter-spacing:-.035em;line-height:1.08}
 @media (min-width:992px){
+  .hero-video-cta{
+    align-self:start;
+    height:auto;
+    aspect-ratio:auto;
+  }
   .hero-feature-card h3,
   html body .hero .hero-video-cta__label{line-height:1.4}
 }
