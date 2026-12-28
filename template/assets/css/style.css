@@ -3448,6 +3448,9 @@ html body .hero .hero-keywords li{
   font-weight:500;
   letter-spacing:.08em;
 }
+@media (min-width:992px){
+  html body .hero--primary .hero-keywords li:first-child{line-height:1.5!important}
+}
 @media (max-width:991.98px){
   .hero-nav{min-height:84px;padding:12px 0}
   .hero-nav .navbar-collapse{grid-template-columns:1fr}
