@@ -3657,13 +3657,15 @@ html body .hero .hero-title .hero-title__accent{
     filter:contrast(1.5) brightness(0.85) saturate(1)!important;
     visibility:hidden;
   }
-  .hero-feature-highlight__photo.is-feature-photo-current,
   .hero-feature-highlight__photo.is-feature-photo-active{
     background-position:center center;
   }
   .hero-feature-highlight__photo.is-feature-photo-active{
     visibility:visible;
     transition:background-position 1000ms ease;
+  }
+  .hero-feature-cards.is-highlight-static .hero-feature-highlight__photo{
+    transition:none;
   }
   .hero-feature-highlight__shade{
     background:rgba(0,0,0,.85);

@@ -698,7 +698,6 @@
         const photo = document.createElement("div");
         const imageSource = target.dataset.featureImage || "assets/images/body/training-floor.webp";
         photo.className = "hero-feature-highlight__photo";
-        photo.classList.toggle("is-feature-photo-current", target === firstCard);
         photo.style.backgroundImage = 'url("' + imageSource + '")';
         photos.set(target, photo);
         highlight.appendChild(photo);
@@ -734,10 +733,10 @@
 
         const isMoreButton = nextTarget.matches(".hero-feature-more");
         highlight.classList.toggle("is-solid", isMoreButton);
+        grid.classList.toggle("is-highlight-static", !animate);
         photos.forEach(function (photo, card) {
           photo.classList.toggle("is-feature-photo-active", card === nextTarget);
         });
-        grid.classList.toggle("is-highlight-static", !animate);
         grid.style.setProperty("--hero-feature-highlight-x", nextTarget.offsetLeft + "px");
         grid.style.setProperty("--hero-feature-highlight-y", nextTarget.offsetTop + "px");
         grid.style.setProperty("--hero-feature-highlight-width", nextTarget.offsetWidth + "px");
