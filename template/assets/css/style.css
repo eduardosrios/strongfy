@@ -5578,32 +5578,6 @@ html body :is([data-section="08"],[data-section-template="08"]){border-block:1px
     z-index:1;
     clip-path:inset(0 calc(50% - 1px) 0 0);
   }
-  html body [data-section-template="08"] .quote-marquee__inner:has(> .quote-marquee__avatars--cluster){
-    grid-template-columns:188px minmax(0,1fr) 230px;
-  }
-  html body [data-section-template="08"] .quote-marquee__avatars--cluster{
-    position:relative;
-    display:block;
-    width:188px;
-    height:188px;
-  }
-  html body [data-section-template="08"] .quote-marquee__avatars--cluster img{
-    position:absolute;
-    box-sizing:content-box;
-    width:var(--avatar-size);
-    height:var(--avatar-size);
-    top:calc(50% + var(--avatar-y));
-    left:calc(50% + var(--avatar-x));
-    margin-left:0;
-    border:6px solid #fff;
-    transform:translate(-50%,-50%);
-  }
-  html body [data-section-template="08"] .quote-marquee__inner:has(> .quote-marquee__avatars--inline){
-    grid-template-columns:220px minmax(0,1fr) 230px;
-  }
-  html body [data-section-template="08"] .quote-marquee__avatars--inline{
-    width:220px;
-  }
 }
 @media (max-width:991.98px){
   .quote-marquee__avatars--ring img:nth-child(n + 4){display:none}

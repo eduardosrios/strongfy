@@ -6,11 +6,11 @@ The one-page experience presents training programs, memberships, coaches, fitnes
 
 ## Project Status
 
-The master template contains 40 body sections, two hero alternatives, a store header, and a footer. Five separate HTML options provide curated page compositions for manual review and selection.
+The master template contains 33 body sections, two hero alternatives, a store header, and a footer. Five separate HTML options provide curated page compositions for manual review and selection.
 
 ## Current Features
 
-- Master layout with 40 numbered body sections and review controls
+- Master layout with 33 numbered body sections and review controls
 - Five standalone page options with 12–14 body sections, one hero, and a footer each
 - Store header with rotating offers, membership actions, staff navigation, and a visible Strongfy wordmark
 - Program, class, membership, schedule, coach, journal, and conversion content
