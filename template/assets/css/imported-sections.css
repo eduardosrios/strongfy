@@ -973,6 +973,7 @@ button{min-width: 60px !important;}
 :is(.editorial-testimonial-195__quote-mark):where(.groom-import, .groom-import *)::before{left: calc(50% - 5px);}
 :is(.editorial-testimonial-195__quote-mark):where(.groom-import, .groom-import *)::after{left: calc(50% + 5px);}
 @media (min-width: 992px){
+  #section-195z .editorial-testimonial-195__center blockquote{line-height:1.5;}
   #section-195z .editorial-testimonial-195__quote-mark{height: 0; font-size: inherit !important; vertical-align: baseline;}
   #section-195z .editorial-testimonial-195__quote-mark::before,
   #section-195z .editorial-testimonial-195__quote-mark::after{top: -.35em;}
