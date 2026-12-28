@@ -3676,7 +3676,7 @@ html body .hero .hero-title .hero-title__accent{
     clip-path:polygon(80% 0,100% 0,100% 100%,30% 100%,76% 41%,46% 41%);
   }
   .hero-feature-highlight__wash{
-    background:rgba(255,255,255,.13);
+    background:rgba(255,255,255,.12);
   }
   .hero-feature-highlight__outline{
     width:100%;
