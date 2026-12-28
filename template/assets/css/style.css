@@ -3810,7 +3810,9 @@ html body .hero .hero-video-cta__label{display:flex;min-height:64px;align-items:
     align-self:start;
     height:auto;
     aspect-ratio:auto;
+    padding-inline-end:0;
   }
+  html body .hero .hero-video-cta__label{white-space:nowrap}
   .hero-feature-card h3,
   html body .hero .hero-video-cta__label{letter-spacing:0;line-height:1.4}
 }
