@@ -976,6 +976,8 @@ button{min-width: 60px !important;}
   #section-195z .editorial-testimonial-195__quote-mark{height: 0; font-size: inherit !important; vertical-align: baseline;}
   #section-195z .editorial-testimonial-195__quote-mark::before,
   #section-195z .editorial-testimonial-195__quote-mark::after{top: -.35em;}
+  #section-195z .editorial-testimonial-195__quote-mark::before{left:50%;width:60px;height:60px;border-radius:50%!important;background:#ececec;transform:translate(-50%,-50%);}
+  #section-195z .editorial-testimonial-195__quote-mark::after{left:50%;width:12px;border-inline:2px solid #111;border-radius:0;background:transparent;}
 }
 :is(.editorial-testimonial-195__center blockquote):where(.groom-import, .groom-import *){max-width: 47rem; margin: 0px; text-align: left; font-family:var(--font-display); font-size: clamp(2rem, 2.6vw, 2.75rem); font-weight: 400; letter-spacing: -0.06em; line-height: 1.02;}
 @media (max-width: 850px){
