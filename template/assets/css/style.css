@@ -5561,7 +5561,7 @@ html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__
   opacity:.7;
 }
 @media (min-width:992px){
-  html body :is([data-section="08"],[data-section-template="08"]) blockquote{border-left:1px solid #050505;line-height:1.3}
+  html body :is([data-section="08"],[data-section-template="08"]) blockquote{border-left:0;padding-left:20px;padding-right:5px;line-height:1.3}
   html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__meta{border-top:1px solid #050505}
   html body :is([data-section="08"],[data-section-template="08"]) .quote-marquee__inner:has(> .quote-marquee__avatars--ring){
     width:calc(100% - 64px);
