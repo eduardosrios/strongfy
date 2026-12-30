@@ -1291,6 +1291,8 @@ time {
   color: var(--white);
 }
 
+.pricing-cards .rf-billing{--rf-acid:#fff;margin:36px auto 46px}
+@media(min-width:992px){.pricing-cards .rf-billing button{min-width:112px;padding:11px 20px;border-radius:4px;font-size:16px!important}}
 /* 08 */
 .quote-marquee__inner {
   display: grid;

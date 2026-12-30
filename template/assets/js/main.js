@@ -532,13 +532,13 @@
 
 
 
-    $(document).on("click", ".rf-61 .rf-billing button", function () {
+    $(document).on("click", ".rf-61 .rf-billing button, .pricing-cards .rf-billing button", function () {
       const $button = $(this);
       const annual = $button.index() === 1;
       const prices = annual ? ["$150", "$300", "$550"] : ["$15", "$30", "$55"];
       $button.addClass("is-active").attr("aria-pressed", "true")
         .siblings().removeClass("is-active").attr("aria-pressed", "false");
-      $button.closest(".rf-61").find(".rf-price-row--outline article > strong").each(function (index) {
+      $button.closest(".rf-61, .pricing-cards").find(".rf-price-row--outline article > strong, .pricing-cards__grid article > strong").each(function (index) {
         $(this).contents().first()[0].nodeValue = prices[index];
         $(this).find("small").text(annual ? "/year" : "/month");
       });
