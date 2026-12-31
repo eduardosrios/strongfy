@@ -505,3 +505,13 @@
 #strongfy-store-header .store-promo :where(div,span,li){font-size:16px}
 #strongfy-store-header .store-promo i:not(.store-promo__flash-icon){font-size:15px}
 #strongfy-store-header [hidden]{display:none!important}
+
+.store-menu-top-trigger{display:none}
+@media(min-width:992px) and (hover:hover){
+  .store-menu-top-trigger.is-active{display:block;position:fixed;z-index:2699;inset:0 0 auto;height:12px}
+  #strongfy-store-header.is-top-sticky{position:fixed;z-index:2700;top:0;left:var(--store-sticky-left,0);width:var(--store-sticky-width,100%);transform:translateY(-100%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s}
+  #strongfy-store-header.is-top-sticky.is-top-revealed{transform:translateY(0);visibility:visible;transition-delay:0s}
+}
+@media(prefers-reduced-motion:reduce){
+  #strongfy-store-header.is-top-sticky{transition:none}
+}

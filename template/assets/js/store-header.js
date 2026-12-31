@@ -222,6 +222,83 @@
   renderBag();
 })();
 
+/* Reveal the original desktop header when the pointer reaches the viewport top. */
+(() => {
+  'use strict';
+
+  const menu = document.getElementById('strongfy-store-header');
+  if (!menu) return;
+  const desktop = window.matchMedia('(min-width: 992px) and (hover: hover)');
+  const spacer = document.createElement('div');
+  const trigger = document.createElement('div');
+  spacer.className = 'store-menu-sticky-spacer';
+  spacer.hidden = true;
+  spacer.setAttribute('aria-hidden', 'true');
+  trigger.className = 'store-menu-top-trigger';
+  trigger.setAttribute('aria-hidden', 'true');
+  menu.before(spacer);
+  document.body.append(trigger);
+  let fixed = false;
+
+  function setVisible(visible) {
+    visible = fixed && visible;
+    menu.classList.toggle('is-top-revealed', visible);
+    menu.inert = fixed && !visible;
+    trigger.classList.toggle('is-active', fixed && !visible);
+  }
+
+  function positionMenu() {
+    const bounds = spacer.getBoundingClientRect();
+    menu.style.setProperty('--store-sticky-left', `${bounds.left}px`);
+    menu.style.setProperty('--store-sticky-width', `${bounds.width}px`);
+    spacer.style.height = `${menu.getBoundingClientRect().height}px`;
+  }
+
+  function update() {
+    const pastHeader = desktop.matches && (fixed ? spacer : menu).getBoundingClientRect().bottom <= 0;
+    if (pastHeader === fixed) return;
+    if (pastHeader) {
+      spacer.style.height = `${menu.getBoundingClientRect().height}px`;
+      spacer.hidden = false;
+      fixed = true;
+      menu.classList.add('is-top-sticky');
+      positionMenu();
+      setVisible(false);
+    } else {
+      fixed = false;
+      setVisible(false);
+      menu.classList.remove('is-top-sticky');
+      menu.style.removeProperty('--store-sticky-left');
+      menu.style.removeProperty('--store-sticky-width');
+      spacer.hidden = true;
+    }
+  }
+
+  trigger.addEventListener('pointerenter', () => setVisible(true));
+  menu.addEventListener('pointerenter', () => { if (fixed) setVisible(true); });
+  menu.addEventListener('pointerleave', () => {
+    if (!menu.contains(document.activeElement)) setVisible(false);
+  });
+  menu.addEventListener('focusout', () => {
+    requestAnimationFrame(() => {
+      if (!menu.matches(':hover') && !menu.contains(document.activeElement)) setVisible(false);
+    });
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && fixed) {
+      document.activeElement?.blur();
+      setVisible(false);
+    }
+  });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', () => { update(); if (fixed) positionMenu(); }, { passive: true });
+  desktop.addEventListener('change', update);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => { if (fixed) positionMenu(); }).observe(menu);
+  }
+  update();
+})();
+
 /* Announcement slide and badge animation from Barber. */
 (() => {
   'use strict';
