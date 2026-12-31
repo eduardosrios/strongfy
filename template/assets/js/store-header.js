@@ -17,6 +17,46 @@
 
   document.querySelectorAll('.store-promo__actions').forEach(actions => {
     const buttons = [...actions.querySelectorAll('.store-promo__action')];
+    if (actions.hasAttribute('data-promo-multiple')) {
+      const defaultButton = actions.querySelector('.store-promo__action--join') || buttons[buttons.length - 1];
+      if (!defaultButton) return;
+      let activeButton = defaultButton;
+      let staticFrame = 0;
+
+      function selectButton(button) {
+        activeButton = button;
+        actions.style.setProperty('--promo-active-x', `${button.offsetLeft}px`);
+        actions.style.setProperty('--promo-active-width', `${button.getBoundingClientRect().width}px`);
+        buttons.forEach(item => item.classList.toggle('is-highlighted', item === button));
+      }
+
+      function measureButtons() {
+        actions.classList.add('is-action-highlight-static');
+        selectButton(activeButton);
+        cancelAnimationFrame(staticFrame);
+        staticFrame = requestAnimationFrame(() => {
+          staticFrame = requestAnimationFrame(() => actions.classList.remove('is-action-highlight-static'));
+        });
+      }
+
+      buttons.forEach(button => {
+        button.addEventListener('pointerenter', () => selectButton(button));
+        button.addEventListener('focus', () => selectButton(button));
+      });
+      actions.addEventListener('pointerleave', () => selectButton(buttons.includes(document.activeElement) ? document.activeElement : defaultButton));
+      actions.addEventListener('focusout', () => requestAnimationFrame(() => {
+        selectButton(buttons.find(button => button.matches(':hover')) || (buttons.includes(document.activeElement) ? document.activeElement : defaultButton));
+      }));
+      measureButtons();
+      if (document.fonts) document.fonts.ready.then(measureButtons);
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(measureButtons);
+        buttons.forEach(button => observer.observe(button));
+      } else {
+        window.addEventListener('resize', measureButtons, { passive: true });
+      }
+      return;
+    }
     const memberButton = buttons.find(button => !button.classList.contains('store-promo__action--join'));
     const joinButton = actions.querySelector('.store-promo__action--join');
     if (!memberButton || !joinButton) return;

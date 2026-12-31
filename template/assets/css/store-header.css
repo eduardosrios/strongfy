@@ -351,29 +351,42 @@
     transition: transform .42s cubic-bezier(.22, 1, .36, 1), width .3s cubic-bezier(.22, 1, .36, 1);
   }
 
-  .store-promo__actions:has(.store-promo__action:not(.store-promo__action--join):is(:hover, :focus)) .store-promo__highlight {
+  .store-promo__actions:not([data-promo-multiple]):has(.store-promo__action:not(.store-promo__action--join):is(:hover, :focus)) .store-promo__highlight {
     width: var(--promo-member-width, 50%);
     transform: translate3d(0, 0, 0);
   }
 
-  .store-promo__actions:has(.store-promo__action:not(.store-promo__action--join):is(:hover, :focus)) .store-promo__action:not(.store-promo__action--join) {
+  .store-promo__actions:not([data-promo-multiple]):has(.store-promo__action:not(.store-promo__action--join):is(:hover, :focus)) .store-promo__action:not(.store-promo__action--join) {
     color: var(--promo-selected-color, #fff);
   }
 
-  .store-promo__actions:has(.store-promo__action:not(.store-promo__action--join):is(:hover, :focus)) .store-promo__action--join {
+  .store-promo__actions:not([data-promo-multiple]):has(.store-promo__action:not(.store-promo__action--join):is(:hover, :focus)) .store-promo__action--join {
     color: var(--promo-action-color, #050505);
   }
 
-  .store-promo__actions:has(.store-promo__action--join:hover) .store-promo__highlight {
+  .store-promo__actions:not([data-promo-multiple]):has(.store-promo__action--join:hover) .store-promo__highlight {
     width: var(--promo-join-width, 50%);
     transform: translate3d(var(--promo-member-width, 100%), 0, 0);
   }
 
-  .store-promo__actions:has(.store-promo__action--join:hover) .store-promo__action:not(.store-promo__action--join) {
+  .store-promo__actions:not([data-promo-multiple]):has(.store-promo__action--join:hover) .store-promo__action:not(.store-promo__action--join) {
     color: var(--promo-action-color, #050505);
   }
 
-  .store-promo__actions:has(.store-promo__action--join:hover) .store-promo__action--join {
+  .store-promo__actions:not([data-promo-multiple]):has(.store-promo__action--join:hover) .store-promo__action--join {
+    color: var(--promo-selected-color, #fff);
+  }
+
+  .store-promo__actions[data-promo-multiple] .store-promo__highlight {
+    width: var(--promo-active-width, 0px);
+    transform: translate3d(var(--promo-active-x, 0px), 0, 0);
+  }
+
+  .store-promo__actions[data-promo-multiple] .store-promo__action {
+    color: var(--promo-action-color, #050505);
+  }
+
+  .store-promo__actions[data-promo-multiple] .store-promo__action.is-highlighted {
     color: var(--promo-selected-color, #fff);
   }
 
