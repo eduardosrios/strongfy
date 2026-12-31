@@ -257,6 +257,8 @@
 .footer-newsletter .footer-newsletter__actions {
   display: flex;
   width: max-content;
+  height: 60px;
+  align-self: center;
   justify-self: end;
   background: #fff;
 }
