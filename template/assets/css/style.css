@@ -1594,7 +1594,7 @@ time {
 .footer-legal{display:flex;min-height:250px;flex-direction:column;justify-content:space-between}.footer-legal>p{margin:0;font-size:17px;line-height:1.25}.footer-legal nav{display:grid;max-width:150px;gap:14px}.footer-legal nav a{display:flex;align-items:center;justify-content:space-between;font-size:16px}.footer-legal nav i{font-size:11px}
 .footer-legal:has(.footer-social){min-height:0;align-self:end}
 .footer-legal .footer-social{display:flex;max-width:none;align-items:center;gap:12px}
-.footer-social a{width:48px;height:48px;flex:0 0 48px;justify-content:center!important;border:1px solid #363636;border-radius:4px;color:#fff;background:transparent;transition:background-color .18s,color .18s,border-color .18s}
+.footer-social a{width:48px;height:48px;flex:0 0 48px;justify-content:center!important;border:1px solid #363636;border-radius:0;color:#fff;background:transparent;transition:background-color .18s,color .18s,border-color .18s}
 .footer-social a:is(:hover,:focus-visible){border-color:#fff;background:#fff;color:#000}
 .footer-social a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .footer-legal .footer-social i{font-size:20px!important;line-height:1}
