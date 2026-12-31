@@ -15,7 +15,7 @@
   const saved = new Set();
   const catalog = new Map();
 
-  menu.querySelectorAll('.store-promo__actions').forEach(actions => {
+  document.querySelectorAll('.store-promo__actions').forEach(actions => {
     const buttons = [...actions.querySelectorAll('.store-promo__action')];
     const memberButton = buttons.find(button => !button.classList.contains('store-promo__action--join'));
     const joinButton = actions.querySelector('.store-promo__action--join');

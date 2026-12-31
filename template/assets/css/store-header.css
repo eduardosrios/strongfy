@@ -254,6 +254,13 @@
   display: none;
 }
 
+.footer-newsletter .footer-newsletter__actions {
+  display: flex;
+  width: max-content;
+  justify-self: end;
+  background: #fff;
+}
+
 @media (min-width: 992px) {
   #strongfy-store-header {
     padding: 12px;
