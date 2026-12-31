@@ -47,6 +47,26 @@
   width: auto;
   height: 40px;
 }
+.site-footer .footer-logo {
+  display: inline-flex;
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 26px !important;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1;
+}
+.site-footer .footer-logo .store-menu__brand-label {
+  font-size: inherit !important;
+  line-height: 1 !important;
+}
+.site-footer .footer-logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
 .store-menu__brand-text {
   display: grid;
   min-inline-size: 1.25em;
