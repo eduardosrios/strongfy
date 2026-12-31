@@ -2031,6 +2031,9 @@ body :where(blockquote,strong):not(:where(.strongfy-z-collection *)) {
   filter: brightness(0) invert(1);
 }
 
+.site-footer .asset-credits{margin-top:38px;padding-top:24px;border-top:1px solid #363636;line-height:1.6}
+.asset-credits__separator{margin-inline:10px}
+@media(min-width:992px){.site-footer .asset-credits{white-space:nowrap}}
 .asset-credits {
   margin: 30px 0 0;
   color: rgba(255,255,255,.58);
