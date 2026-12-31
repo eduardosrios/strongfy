@@ -51,7 +51,7 @@
       if (document.fonts) document.fonts.ready.then(measureButtons);
       if ('ResizeObserver' in window) {
         const observer = new ResizeObserver(measureButtons);
-        buttons.forEach(button => observer.observe(button));
+        buttons.forEach(button => observer.observe(button, { box: 'border-box' }));
       } else {
         window.addEventListener('resize', measureButtons, { passive: true });
       }
