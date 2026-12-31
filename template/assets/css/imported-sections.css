@@ -1699,10 +1699,13 @@ svg{fill: currentcolor;}
 }
 /* section-208-email.css */
 #section-208xz .barbwoo-quiz-email-field{display: flex; align-items: center; gap: 24px; border-bottom: 1px solid rgb(255, 255, 255);}
-#section-208xz .barbwoo-quiz-email-icon{display: block; flex: 0 0 30px; width: 30px; height: 30px; object-fit: contain; color: rgb(255, 255, 255); filter: none; opacity: 1;}
+#section-208xz .barbwoo-quiz-email-icon{display: block; flex: 0 0 30px; width: 30px; height: 30px; object-fit: contain; filter: invert(1); opacity: .65;}
 #section-208xz .barbwoo-quiz-email-field > input{flex: 1 1 auto; min-width: 0px; border-bottom: 0px;}
 @media (min-width: 992px){
-#section-208xz .barbwoo-quiz-grid > form{padding-inline-start: 48px;}
+#section-208xz{padding-block:80px;background:#0c0c0c;}
+#section-208xz .barbwoo-quiz-grid > .col-lg-6 > h2{margin-bottom:24px;}
+#section-208xz .barbwoo-quiz-grid > .col-lg-6 > p{max-width:90%;line-height:1.8;}
+#section-208xz .barbwoo-quiz-grid > form{padding-inline-start:12px;}
 }
 /* featured-catalog.css */
 #section-244z{background: rgb(255, 255, 255); color: rgb(17, 17, 17); font-size: 16px; font-family:var(--font-display);}
@@ -2210,7 +2213,6 @@ button{font: inherit;}
 .strongfy-z-section>.reference-link--multi.is-active{background:#22c55e!important;opacity:1!important}
 .strongfy-z-section [hidden]{display:none!important}
 .strongfy-z-section :where(button,a,[role="button"]):focus-visible{outline:2px solid currentColor;outline-offset:4px}
-#section-208xz .barbwoo-quiz-email-icon{font-size:22px;line-height:30px;flex:none}
 #section-179z{background:#f4f4ef;color:#111}
 #section-179z .skin-priority-179__line{color:#111}
 #section-179z .skin-priority-179__line em{color:#111}
