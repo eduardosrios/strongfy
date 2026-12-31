@@ -1649,6 +1649,10 @@ svg{fill: currentcolor;}
 @media (min-width: 992px){
 #section-78z .repair-open-heading p{color: rgb(17, 17, 17) !important;}
 #section-78z .repair-double-rule{height: 12px; background: rgb(221, 221, 221); clip-path: polygon(0px 0px, 5% 50%, 10% 0px, 15% 50%, 20% 0px, 25% 50%, 30% 0px, 35% 50%, 40% 0px, 45% 50%, 50% 0px, 55% 50%, 60% 0px, 65% 50%, 70% 0px, 75% 50%, 80% 0px, 85% 50%, 90% 0px, 95% 50%, 100% 0px, 100% 50%, 95% 100%, 90% 50%, 85% 100%, 80% 50%, 75% 100%, 70% 50%, 65% 100%, 60% 50%, 55% 100%, 50% 50%, 45% 100%, 40% 50%, 35% 100%, 30% 50%, 25% 100%, 20% 50%, 15% 100%, 10% 50%, 5% 100%, 0px 50%); border: 0px !important;}
+#section-78z .barbwoo-grid-row:not(.barbwoo-section-row){--bs-gutter-x:0;--bs-gutter-y:0;flex-wrap:nowrap;justify-content:center;margin:0;}
+#section-78z .barbwoo-grid-row:not(.barbwoo-section-row) > .barbwoo-grid-column{flex:0 0 196px;width:196px;max-width:196px;padding:0;}
+#section-78z .barbwoo-grid-row:not(.barbwoo-section-row) > .barbwoo-grid-column + .barbwoo-grid-column{margin-inline-start:min(-14px,calc((100% - 1372px) / 6));}
+#section-78z .repair-day-circle{width:196px;height:196px;max-width:none;margin-inline:0;}
 }
 :is(#section-78z, #working-hours-76b) .repair-day-circle{background: rgb(255, 255, 255) !important; border: 1px solid rgb(221, 221, 221) !important; color: rgb(17, 17, 17) !important;}
 :is(#section-78z, #working-hours-76b) .repair-day-circle :is(dt, dd){color: inherit !important;}
