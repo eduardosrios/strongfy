@@ -275,12 +275,15 @@
 }
 
 .footer-newsletter .footer-newsletter__actions {
+  --promo-action-color: #fff;
+  --promo-selected-color: #050505;
+  --promo-highlight-color: #fff;
   display: flex;
   width: max-content;
   height: 60px;
   align-self: center;
   justify-self: end;
-  background: #fff;
+  background: #050505;
 }
 
 @media (min-width: 992px) {
@@ -325,7 +328,7 @@
     padding: 0 24px;
     border: 0;
     background: transparent;
-    color: #050505;
+    color: var(--promo-action-color, #050505);
     font-size: 16px;
     font-weight: 500;
     white-space: nowrap;
@@ -333,7 +336,7 @@
   }
 
   .store-promo__actions .store-promo__action--join {
-    color: #fff;
+    color: var(--promo-selected-color, #fff);
   }
 
   .store-promo__actions .store-promo__highlight {
@@ -342,7 +345,7 @@
     z-index: 0;
     inset: 0 auto 0 0;
     width: var(--promo-join-width, 50%);
-    background: #050505;
+    background: var(--promo-highlight-color, #050505);
     pointer-events: none;
     transform: translate3d(var(--promo-member-width, 100%), 0, 0);
     transition: transform .42s cubic-bezier(.22, 1, .36, 1), width .3s cubic-bezier(.22, 1, .36, 1);
@@ -354,11 +357,11 @@
   }
 
   .store-promo__actions:has(.store-promo__action:not(.store-promo__action--join):is(:hover, :focus)) .store-promo__action:not(.store-promo__action--join) {
-    color: #fff;
+    color: var(--promo-selected-color, #fff);
   }
 
   .store-promo__actions:has(.store-promo__action:not(.store-promo__action--join):is(:hover, :focus)) .store-promo__action--join {
-    color: #050505;
+    color: var(--promo-action-color, #050505);
   }
 
   .store-promo__actions:has(.store-promo__action--join:hover) .store-promo__highlight {
@@ -367,11 +370,11 @@
   }
 
   .store-promo__actions:has(.store-promo__action--join:hover) .store-promo__action:not(.store-promo__action--join) {
-    color: #050505;
+    color: var(--promo-action-color, #050505);
   }
 
   .store-promo__actions:has(.store-promo__action--join:hover) .store-promo__action--join {
-    color: #fff;
+    color: var(--promo-selected-color, #fff);
   }
 
   .store-promo__actions.is-action-highlight-static .store-promo__highlight {
