@@ -1703,8 +1703,7 @@ svg{fill: currentcolor;}
 #section-208xz .barbwoo-quiz-email-field > input{flex: 1 1 auto; min-width: 0px; border-bottom: 0px;}
 @media (min-width: 992px){
 #section-208xz{padding-block:80px;background:#0c0c0c;}
-#section-208xz .barbwoo-quiz-grid > .col-lg-6 > h2{margin-bottom:24px;}
-#section-208xz .barbwoo-quiz-grid > .col-lg-6 > p{max-width:90%;line-height:1.8;}
+#section-208xz .barbwoo-quiz-grid > .col-lg-6 > h2{margin:0;font-size:clamp(3rem,4.4vw,4.75rem);line-height:1.15;}
 #section-208xz .barbwoo-quiz-grid > form{padding-inline-start:12px;}
 }
 /* featured-catalog.css */
